@@ -1,0 +1,56 @@
+body:has(.snEdition) .navbar{inset:12px 2% auto;border:1px solid #fff9;border-radius:22px;background:#ffffffc9;backdrop-filter:blur(22px)}
+.snEdition{height:370svh;color:#102226}
+.snStage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;padding:5vh 0 0 8vw;background:linear-gradient(118deg,#fff8ed00 24%,#fff9 37%,#fff0 39% 60%,#fff8 76%,#fff0 77%),linear-gradient(140deg,#fff9ee,#ead9bf);background-size:140% 140%}
+.snStage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 68% 48%,#fff,#c5e8e6);opacity:var(--cool,0)}
+.snCopy{width:44%;position:relative;z-index:2}
+.snCopy small,.snBar{font:bold 11px/1.5 Montserrat,sans-serif;letter-spacing:.16em}
+.snChapter{animation:snIn .55s ease both}
+.snChapter :is(h1,h2){font:900 min(8.5vw,15svh)/.91 Montserrat,Arial,sans-serif;letter-spacing:-.082em;margin:3vh 0}
+.snChapter span{color:#00888a}
+.snChapter p{font-size:clamp(15px,1.22vw,20px);max-width:37ch;margin:0 0 3vh;line-height:1.55}
+.snChapter a{display:inline-block;background:#074f51;padding:15px 23px;border-radius:40px;color:white;font-size:14px;font-weight:700;margin:3px 0}
+.snChapter a:hover{background:#102226}
+.snArt{position:absolute;width:min(50vw,91svh);left:71%;top:52%;transform:translate(-50%,-50%);display:grid;place-items:center}
+.snArt canvas{width:100%;height:auto;filter:drop-shadow(-15px 28px 17px #49331540);transition:transform .16s ease-out}
+.snArt:before{content:"";position:absolute;width:60%;height:5%;bottom:4%;border-radius:50%;background:#36221142;filter:blur(15px)}
+.snBar{position:absolute;inset:auto 8vw 3vh;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #17373744;padding-top:6px;text-transform:uppercase}
+.snBar button{cursor:pointer;width:44px;height:44px;border-radius:50%;font:inherit}
+.snBar button:is(:hover,[aria-pressed=true]){background:#073f42;color:white}
+.snEdition~.section{position:relative;scroll-margin-top:82px;background:linear-gradient(120deg,#fffcf5,#fff)}
+.snEdition~.section:nth-of-type(odd){background:linear-gradient(130deg,#e4f6f4,#fff)}
+.snEdition~.section .section-title{letter-spacing:-.055em;color:#08696c!important}
+.snEdition~.section:before{content:"SHABAB NEWS    /    " attr(data-folio);display:block;max-width:1160px;width:88%;margin:0 auto 38px;border-bottom:1px solid #074f5140;padding-bottom:12px;font:bold 11px Montserrat,sans-serif;letter-spacing:.17em;color:#075659}
+@keyframes snIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@supports(animation-timeline:view()){
+@media(prefers-reduced-motion:no-preference){
+.snEdition~.section .section-header,.snEdition~.section .about-visual{animation:snIn linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+}}
+@media(max-width:760px) and (orientation:portrait){
+.snStage{display:block;padding:0}
+.snCopy{position:absolute;top:calc(50% + 22px);width:100%;text-align:center;padding:0 6vw}
+.snChapter :is(h1,h2){font-size:min(12vw,6.6svh);margin:1.3svh 0}
+.snChapter br{display:none}
+.snChapter p{font-size:min(3.8vw,2svh);margin:0 auto 1.5svh}
+.snChapter a{padding:12px 15px;font-size:12px}
+.snArt{left:50%;top:calc(25% + 55px);width:min(95vw,calc(60svh - 112px))}
+.snBar{inset:auto 4vw 1svh;font-size:10px;letter-spacing:.09em}
+}
+@media(max-height:560px){
+.snStage{padding-top:72px}
+.snChapter :is(h1,h2){font-size:10svh;margin:5px 0}
+.snChapter p{font-size:13px;margin:0}
+.snChapter a{padding:8px;font-size:12px}
+.snArt{width:65svh;top:55%}
+.snBar{bottom:0;padding:0}
+}
+@media(prefers-reduced-motion:reduce){
+.snEdition,.snStage{height:auto}
+.snStage{display:block;padding:110px 7vw 80px}
+.snCopy{position:relative;width:100%;top:auto}
+.snArt{display:none}
+.snChapter{animation:none;margin-bottom:36px}
+.snBar div{display:none}
+body:has(.snEdition) main *{animation:none!important;transition:none!important}
+}
+@media(max-height:560px) and (orientation:portrait){.snArt{display:none}.snCopy{top:25%}}
+@media(prefers-reduced-motion:reduce){.snChapter[hidden]{display:block!important}.snCopy{top:auto}}
