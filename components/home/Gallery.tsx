@@ -116,7 +116,8 @@ export default function Gallery(){
     function render(){
       frame=0;
       const r=root.getBoundingClientRect();
-      if(reduce.matches||r.bottom<0||r.top>innerHeight)return;
+      if(reduce.matches){copy.inert=false;return;}
+      if(r.bottom<0||r.top>innerHeight)return;
       const p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-stage.clientHeight)));
       const t=ease(p/.58), out=ease((p-.44)/.19), enter=ease((p-.73)/.27);
       const mobile=stage.clientWidth<stage.clientHeight;
@@ -125,7 +126,8 @@ export default function Gallery(){
       const web=t<1 && gpu?.draw(t,x);
       canvas.style.opacity=web?'1':'0';
       poster.style.opacity=web?'0':String(1-out);
-      poster.style.transform='scale('+(1+t*1.8)+')';
+      poster.style.setProperty('--travel',String(t));
+      poster.style.perspectiveOrigin=(50+x*4)+'% 50%';
       copy.style.opacity=String(fade);
       copy.inert=fade<.1;
       copy.style.transform='translateY('+(-p*30+'vh')+')';
@@ -171,7 +173,14 @@ export default function Gallery(){
     <div className="gStage">
       <div className="gSky"/>
       <div className="gDoor"><div/></div>
-      <div className="gPoster"><i/><i/></div>
+      <div className="gPoster" aria-hidden="true">
+        {[-1,1].map(side=><div key={side} className="gWall" style={{left:'calc(50% + '+side*39+'vmin)'}}>
+          {Array.from({length:16},(_,i)=><i key={i} style={{
+            transform:'translateZ(calc(var(--travel,0) * 540vmin - '+(i*36-64)+'vmin)) rotateY('+(-side*90)+'deg)',
+            backgroundPosition:((i+(side===1?2:0))%4)*100/3+'% 50%'
+          }}/>)}
+        </div>)}
+      </div>
       <canvas aria-hidden="true"/>
       <div className="gLead">
         <small>SHABAB NEWS　 /　 SINCE 2001</small>

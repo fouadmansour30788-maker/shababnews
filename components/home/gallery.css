@@ -6,9 +6,9 @@
 .gSky:after{content:'';position:absolute;inset:0;background:#04121a;opacity:var(--dim,1)}
 .gDoor{position:absolute;box-sizing:content-box;border:calc(3px + var(--open,0)*3vmin) solid #128d89;border-bottom:none;border-image:linear-gradient(120deg,#03948f,#60c0ae 25%,#05605b 55%,#13a296) 1;box-shadow:0 0 26px #45ffefaa,1.3vmin -.5vmin #074842,1vmin 2vmin 4vmin #0006;overflow:hidden}
 .gDoor div{width:100%;height:100%;background:url(/j0.webp) 72% center/cover;opacity:var(--open,0);box-shadow:inset 2vmin 1vmin 2vmin #001b23aa}
-.gPoster{perspective:65vw;background:linear-gradient(0deg,#061121bb,transparent 40%)}
-.gPoster i{position:absolute;width:78%;height:92%;top:4%;background:url(/atlas.webp) center/100% 100%;transform-origin:left;transform:rotateY(63deg);border:6px solid #07131a;filter:brightness(.75)}
-.gPoster i+i{right:0;transform-origin:right;transform:rotateY(-63deg)}
+.gPoster{perspective:85vmin;background:linear-gradient(0deg,#06112177,transparent 32%,transparent 78%,#061121aa)}
+.gWall{position:absolute;top:50%;transform-style:preserve-3d}
+.gWall i{position:absolute;left:-17vmin;top:-42vmin;width:34vmin;height:82vmin;background-image:repeating-linear-gradient(transparent 0 23.7%,#05111c 23.7% 25%),url(/atlas.webp);background-size:100% 100%,400% 100%;box-shadow:0 0 3vmin #a8dbff25;filter:brightness(.82);-webkit-box-reflect:below 0 linear-gradient(transparent 69%,#0006)}
 .gStage canvas{filter:saturate(1.1)}
 .gLead,.gTitle{position:relative;text-align:center;text-shadow:0 4px 32px #000a}
 .gLead:before{content:'';position:absolute;inset:-30%;background:radial-gradient(ellipse,#000a,transparent 70%);z-index:-1}
@@ -22,8 +22,8 @@
 .gLead h1,.gTitle{font-size:10vw}
 .gTitle{top:66%;left:6%}
 .gSky{background-position:30% center}
-.gPoster i{width:150%;transform:rotateY(75deg)}
-.gPoster i:first-child{left:0}
+.gPoster{perspective:64vmin}
+
 }
 @media(prefers-reduced-motion:reduce){
 .galleryIntro{height:auto}
