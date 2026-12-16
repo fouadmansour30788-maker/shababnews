@@ -1,3 +1,4 @@
+import Gallery from '@/components/home/Gallery';
 import Link from 'next/link';
 import Edition from '@/components/home/Edition';
 import NewsAccordion from '@/components/home/NewsAccordion';
@@ -18,6 +19,7 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
+      <Gallery />
       <Edition />
 
       {/* ABOUT */}

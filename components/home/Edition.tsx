@@ -63,7 +63,7 @@ export default function Journey(){
     <section className="snEdition" ref={root} aria-label="A student journey across North Lebanon">
       <div className="journeyStage">
         {scenes.map(([label,line,end,story,action,url,focus],i)=>{
-          const Heading=i===0?'h1':'h2';
+          const Heading='h2';
           return <article key={label} className="journeyScene">
             <div className="journeyPhoto" style={{backgroundImage:'url(/j'+i+'.webp)',backgroundPosition:focus+' center'}}/>
             <div className="journeyCopy" hidden={active!==i}>
