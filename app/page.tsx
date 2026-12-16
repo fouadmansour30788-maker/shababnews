@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import CharityHero from '@/components/home/CharityHero';
+import Edition from '@/components/home/Edition';
 import NewsAccordion from '@/components/home/NewsAccordion';
 import VideoShowcase from '@/components/home/VideoShowcase';
 import ContactForm from '@/components/ContactForm';
@@ -18,10 +18,10 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      <CharityHero />
+      <Edition />
 
       {/* ABOUT */}
-      <section id="about-preview" className="section">
+      <section data-folio="01   OUR STORY" id="about-preview" className="section">
         <div className="container">
           <div className="about-grid">
             <div className="about-text">
@@ -39,7 +39,7 @@ export default function Home() {
                 With thousands of copies published monthly and distributed free of charge, Shababnews became the leading educational news press and the first of its kind in Lebanon — covering life-awareness articles and interviews that empower students and the educational system.
               </p>
               <div className="about-stats">
-                {[['24+', 'Years Active'], ['500+', 'Articles'], ['50K+', 'Readers']].map(([n, l]) => (
+                {[['25', 'Years Active'], ['500+', 'Articles'], ['50K+', 'Readers'], ['200+', 'Institutions']].map(([n, l]) => (
                   <div className="stat-box" key={l}>
                     <div className="stat-num">{n}</div>
                     <div className="stat-lbl">{l}</div>
@@ -68,7 +68,7 @@ export default function Home() {
       </section>
 
       {/* LATEST NEWS */}
-      <section id="latest-news" className="section">
+      <section data-folio="02   NEWS" id="latest-news" className="section">
         <div className="container">
           <div className="section-header-row">
             <div>
@@ -85,7 +85,7 @@ export default function Home() {
       </section>
 
       {/* VIDEOS */}
-      <section id="videos" className="section">
+      <section data-folio="03   WATCH" id="videos" className="section">
         <div className="container">
           <div className="section-header" style={{ textAlign: 'left' }}>
             <div className="section-tag">Video Gallery</div>
@@ -106,7 +106,7 @@ export default function Home() {
 
 
       {/* CONTACT */}
-      <section id="contact-preview" className="section">
+      <section data-folio="04   CONTACT" id="contact-preview" className="section">
         <div className="container">
           <div className="section-header" style={{ textAlign: 'left' }}>
             <div className="section-tag">Get In Touch</div>

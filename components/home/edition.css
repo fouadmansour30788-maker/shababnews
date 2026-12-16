@@ -1,0 +1,55 @@
+body:has(.snEdition) .navbar{inset:12px 2% auto;border:1px solid #fff9;border-radius:22px;background:#ffffffc9;backdrop-filter:blur(22px)}
+.snEdition~.section{position:relative;scroll-margin-top:82px;background:linear-gradient(120deg,#fffcf5,#fff)}
+.snEdition~.section:nth-of-type(odd){background:linear-gradient(130deg,#e4f6f4,#fff)}
+.snEdition~.section .section-title{letter-spacing:-.055em;color:#08696c!important}
+.snEdition~.section:before{content:"SHABAB NEWS    /    " attr(data-folio);display:block;max-width:1160px;width:88%;margin:0 auto 38px;border-bottom:1px solid #074f5140;padding-bottom:12px;font:bold 11px Montserrat,sans-serif;letter-spacing:.17em;color:#075659}
+@keyframes snIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.snEdition~.section .section-header,.snEdition~.section .about-visual{animation:snIn linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+.snEdition{height:540svh;background:#081a1d;color:white}
+.journeyStage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.journeyScene,.journeyPhoto,.journeyScene:after{position:absolute;inset:0}
+.journeyScene{opacity:0;pointer-events:none}
+.journeyScene:first-child{opacity:1}
+.journeyPhoto{background-size:cover;transform:translateX(var(--drift,0px)) scale(calc(1.07 + var(--distance,0)*.08));transition:transform .12s linear}
+.journeyScene:after{content:"";background:linear-gradient(90deg,#031116dc,transparent 72%),linear-gradient(0deg,#061519bd,transparent 42%)}
+.journeyCopy{position:absolute;z-index:1;left:7vw;top:51%;transform:translateY(calc(-45% - var(--distance,0)*6vh));width:47%;pointer-events:auto}
+.journeyCopy:not([hidden]){animation:arrive .4s ease both}
+@keyframes arrive{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+.journeyCopy small,.journeyBar a{font:700 11px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.18em}
+.journeyCopy small:before{content:"";display:inline-block;width:36px;height:2px;background:#6af1df;vertical-align:middle;margin-right:16px}
+.journeyCopy :is(h1,h2){font:900 min(7.7vw,13svh)/.94 Montserrat,sans-serif;color:white;letter-spacing:-.075em;margin:2.8svh 0}
+.journeyCopy span{color:#64e6d7}
+.journeyCopy p{max-width:39ch;line-height:1.55;font-size:clamp(15px,1.25vw,20px);text-shadow:0 1px 5px #000}
+.journeyCopy a{display:inline-block;background:#a2f7e9;color:#063534;border-radius:50px;font-weight:700;font-size:14px;padding:14px 24px;margin-top:3svh}
+.journeyCopy a:hover{background:white}
+.journeyBar{position:absolute;bottom:3svh;left:7%;right:7%;display:flex;align-items:center;justify-content:space-between}
+.journeyBar button{border-top:2px solid #ffffff80;width:clamp(42px,6vw,96px);height:46px;text-align:left;cursor:pointer;font:bold 12px Montserrat,sans-serif}
+.journeyBar button:is(:hover,[aria-pressed=true]){border-color:#76f1d9;color:#76f1d9}
+@media (max-aspect-ratio:1/1){
+.journeyPhoto{bottom:28%;background-color:#081a1d}
+.journeyScene{background:#081a1d}
+.journeyScene:after{background:linear-gradient(transparent 27%,#081a1de0 62%,#081a1d 74%)}
+.journeyCopy{width:89%;left:5.5%;bottom:14svh;top:auto;transform:none}
+.journeyCopy :is(h1,h2){font-size:min(13vw,7.7svh);margin:1.5svh 0}
+.journeyCopy p{font-size:14px}
+.journeyCopy a{margin-top:2svh;padding:12px 17px}
+.journeyBar{left:5%;right:5%;bottom:1.5svh}
+.journeyBar button{width:9vw;text-align:center}
+.journeyBar a{font-size:10px;letter-spacing:.04em}
+}
+@media(max-height:600px) and (orientation:landscape){
+.journeyCopy{width:75%;top:53%}
+.journeyCopy :is(h1,h2){font-size:9svh;margin:5px 0}
+.journeyCopy br{display:none}
+.journeyCopy br+span{margin:0}
+.journeyCopy p{font-size:13px;max-width:54ch}
+.journeyCopy a{margin-top:6px;padding:7px 14px}
+.journeyBar{bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+.snEdition,.journeyStage{height:auto}
+.journeyScene{position:relative;opacity:1!important;min-height:85svh;display:flex;align-items:flex-end;padding:120px 6vw 55px;overflow:hidden}
+.journeyCopy,.journeyCopy[hidden]{display:block!important;position:relative;inset:auto;animation:none!important;transform:none}
+.journeyPhoto{transform:none;transition:none}
+.journeyBar{display:none}
+}
