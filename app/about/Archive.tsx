@@ -1,235 +1,196 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
-import "./archive.css";
 import Link from "next/link";
-import Counter from "@/components/ui/Counter";
-const history = [
+import { useEffect, useRef } from "react";
+import "./archive.css";
+
+const chapters = [
   [
-    "2001",
-    "The beginning",
-    "Firas Mawlawi launches Shabab News in Tripoli.",
+    "About us　/　Est. 2001",
+    "Look",
+    "closer.",
+    "Shabab News is a Lebanese student publication founded in Tripoli. We report on life in schools and universities across Lebanon.",
+    "/edition/7.webp",
+    "/paper/4.webp",
+  ],
+  [
+    "Origins　/　Tripoli",
+    "Free to",
+    "read.",
+    "In 2001, Firas Mawlawi launched Shabab News. Schools distributed free copies of the monthly magazine to students.",
+    "/edition/5.webp",
     "/paper/0.webp",
   ],
   [
-    "Print",
-    "Free monthly issues",
-    "Schools distribute free copies to students.",
+    "Our founder　/　Firas Mawlawi",
+    "A place",
+    "to speak.",
+    "“Every student deserves a platform that works for them. This is our gift to Lebanon’s next generation.”",
     "/edition/2.webp",
+    "/firas.jpg",
   ],
   [
-    "Campus",
-    "Student voices",
-    "Students share their achievements across Lebanon.",
+    "On campus　/　Lebanon",
+    "In their",
+    "words.",
+    "Students brought their achievements, questions and ideas to the page. Their stories connected classrooms across Lebanon.",
+    "/paper/6.webp",
     "/paper/5.webp",
   ],
   [
-    "Online",
-    "A digital newsroom",
-    "The website brings interviews and news to more readers.",
+    "Digital　/　Our newsroom",
+    "Print to",
+    "phone.",
+    "The magazine moved online. Students can now read an interview between classes or watch a campus story on the way home.",
+    "/edition/1.webp",
+    "/paper/7.webp",
+  ],
+  [
+    "Our impact　/　The team",
+    "50K+",
+    "readers.",
+    "Our team of 20+ has published over 500 articles. In more than two decades, Shabab News has connected with over 200 institutions.",
+    "/edition/4.webp",
     "/edition/0.webp",
   ],
   [
-    "Mobile",
-    "News on the go",
-    "Students can follow coverage on their phones.",
-    "/edition/1.webp",
-  ],
-  [
-    "Today",
-    "A wider community",
-    "Contributors share stories on video and social media.",
-    "/paper/4.webp",
+    "Join us　/　Next edition",
+    "Your turn",
+    "to tell it.",
+    "Pitch a story from your school, photograph a campus event or join our student newsroom.",
+    "/edition/3.webp",
+    "/paper/3.webp",
   ],
 ];
-export default function About() {
-  const [index, setIndex] = useState(0);
+export default function Archive() {
   const root = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const el = root.current!,
-      book = el.querySelector<HTMLElement>(".aJourney")!;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const el = root.current!;
+    const panels = Array.from(el.querySelectorAll<HTMLElement>(".zoomChapter"));
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
-    function paint() {
+    function update() {
       frame = 0;
-      const top = book.getBoundingClientRect().top;
-      const t = reduce.matches
-        ? 1
-        : Math.min(
-            1,
-            Math.max(
-              0,
-              -top /
-                Math.max(
-                  1,
-                  book.offsetHeight - book.firstElementChild!.clientHeight,
-                ),
-            ),
-          );
-      el.style.setProperty("--fold", String(t));
-      el.style.setProperty(
-        "--shift",
-        Math.min(innerHeight, window.scrollY) * 0.4 + "px",
-      );
-      el.style.setProperty(
-        "--progress",
-        String(
-          Math.min(1, scrollY / Math.max(1, el.offsetHeight - innerHeight)),
-        ),
-      );
+      const height = panels[0].offsetHeight;
+      const animate =
+        !reduced.matches &&
+        height <= innerHeight + 1 &&
+        panels.every((p) => p.offsetHeight === height);
+      const progress = -el.getBoundingClientRect().top / height;
+      el.classList.toggle("zoomActive", animate);
+      panels.forEach((p, i) => {
+        const offset = progress - i;
+        const enter = Math.max(0, Math.min(1, offset + 1));
+        const exit =
+          i === panels.length - 1 ? 0 : Math.max(0, Math.min(1, offset));
+        p.inert =
+          animate &&
+          Math.max(0, Math.min(panels.length - 1, Math.round(progress))) !== i;
+        p.style.setProperty("--rise", Math.round((1 - enter) * height) + "px");
+        p.style.setProperty("--radius", 110 * enter * enter + "vmax");
+        p.style.setProperty("--exit", String(exit));
+        p.style.visibility =
+          animate && (offset < -1 || exit === 1) ? "hidden" : "visible";
+      });
     }
-    function tick() {
-      if (!frame) frame = requestAnimationFrame(paint);
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
     }
-    paint();
-    window.addEventListener("scroll", tick);
-    window.addEventListener("resize", tick);
-    reduce.addEventListener("change", tick);
+    const observer = new ResizeObserver(schedule);
+    panels.forEach((p) => observer.observe(p));
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    reduced.addEventListener("change", schedule);
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", tick);
-      window.removeEventListener("resize", tick);
-      reduce.removeEventListener("change", tick);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      reduced.removeEventListener("change", schedule);
     };
   }, []);
-  function chapter(n: number) {
-    setIndex(n);
-    const book = root.current!.querySelector<HTMLElement>(".aJourney")!;
-    if (book.getBoundingClientRect().top + book.offsetHeight > innerHeight + 1)
-      book.scrollIntoView({
-        block: "end",
-        behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
-          ? "instant"
-          : "smooth",
-      });
-  }
-  const [date, title, copy, src] = history[index];
   return (
-    <div className="living" ref={root}>
-      <div className="aMeter" />
-      <section className="aOpening">
-        <img alt="" src="/edition/7.webp" fetchPriority="high" />
-        <div>
-          <small>About Shabab News　 /　 Lebanon</small>
-          <h1>
-            Born&nbsp;in
-            <br />
-            Tripoli<span>.</span>
-          </h1>
-          <p>
-            In 2001, a free student magazine began making its way through the
-            schools of Tripoli. This is how it grew.
-          </p>
-          <a href="#browse">Open the archive　↓</a>
-        </div>
-        <strong aria-hidden>2001</strong>
-      </section>
-      <section className="aJourney" id="browse">
-        <div className="aStage">
-          <small>01　/　Our journey</small>
-          <div className="aBook">
-            <div className="aPhoto">
-              <img key={src} src={src} alt="" />
-            </div>
-            <div className="aPage" aria-live="polite">
-              <small>Shabab News　 /　 0{index + 1}</small>
-              <strong>{date}</strong>
-              <h2>{title}</h2>
-              <p>{copy}</p>
-            </div>
-            <div className="aCover" aria-hidden>
-              <img src="/paper/0.webp" alt="" />
-            </div>
-          </div>
-          <div className="aControls">
-            <button
-              aria-label="Previous chapter"
-              onClick={() => chapter((index + 5) % 6)}
+    <>
+      <div className="zoomStory" ref={root}>
+        {chapters.map(([tag, line, end, text, bg, photo], i) => {
+          const Heading = i === 0 ? "h1" : "h2";
+          return (
+            <section
+              className="zoomChapter"
+              key={tag}
+              id={i === 1 ? "browse" : "story-" + i}
             >
-              ←
-            </button>
-            {history.map(([name], i) => (
-              <button
-                key={name}
-                aria-label={name}
-                aria-pressed={index === i}
-                onClick={() => chapter(i)}
-              >
-                <span>{name}</span>
-              </button>
-            ))}
-            <button
-              aria-label="Next chapter"
-              onClick={() => chapter((index + 1) % 6)}
-            >
-              →
-            </button>
-          </div>
-        </div>
-      </section>
-      <section className="aFounder">
-        <figure>
-          <img src="/firas.jpg" alt="Firas Mawlawi" />
-        </figure>
-        <div>
-          <small>02　/　Our founder</small>
-          <blockquote>
-            “Every student deserves a platform that works for them. This is our
-            gift to Lebanon’s next generation.”
-          </blockquote>
-          <b>Firas Mawlawi</b>
-          <p>Founder &amp; CEO, Shabab News</p>
-        </div>
-      </section>
-      <section className="aDigital">
-        <img src="/edition/1.webp" alt="" />
-        <div>
-          <small>03　/　The digital edition</small>
-          <h2>
-            From print
-            <br />
-            to phone<span>.</span>
-          </h2>
-          <p>
-            Today, students can read a classmate’s story on the way to school,
-            watch a campus interview or send us news from their own classroom.
-          </p>
-          <Link href="/news">Read our coverage　↗</Link>
-        </div>
-      </section>
-      <section className="aReach">
-        <small>04　/　Our impact</small>
-        <h2>
-          Beyond Tripoli<span>.</span>
-        </h2>
-        <div>
-          {[
-            "Years active",
-            "Articles published",
-            "Readers",
-            "Institutions",
-            "Team members",
-          ].map((name, i) => (
-            <div key={name}>
-              <strong>
-                <Counter
-                  target={[24, 500, 50, 200, 20][i]}
-                  suffix={i === 2 ? "K+" : "+"}
+              <div
+                className="zoomBackdrop"
+                style={{ backgroundImage: "url(" + bg + ")" }}
+              />
+              <div className="zoomCopy">
+                <small>{tag}</small>
+                <Heading>
+                  {line}
+                  <br />
+                  {end}
+                </Heading>
+                <p>{text}</p>
+                {i === 4 && <Link href="/news">Explore our coverage　↗</Link>}
+                {i === 5 && (
+                  <button onClick={() => dialog.current?.showModal()}>
+                    ▶　Meet our team
+                  </button>
+                )}
+                {i === 6 && (
+                  <Link href="/contact?topic=join#message">
+                    Join the team　↗
+                  </Link>
+                )}
+              </div>
+              <div className="zoomLens">
+                <img
+                  alt={i === 2 ? "Firas Mawlawi" : ""}
+                  src={photo}
+                  fetchPriority={i === 0 ? "high" : "auto"}
                 />
-              </strong>
-              {name}
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="aCrew">
-        <small>05　/　Our team</small>
-        <h2>
-          Behind the bylines<span>.</span>
-        </h2>
-        <p>
-          Meet the student journalists, photographers and editors who bring each
-          story to life.
-        </p>
+              </div>
+              <div className="zoomFoot">
+                <span>0{i + 1}　 ───　 07</span>
+                <button
+                  onClick={() => {
+                    const target =
+                      root.current!.children[(i + 1) % chapters.length];
+                    if (target)
+                      window.scrollTo({
+                        top:
+                          root.current!.getBoundingClientRect().top +
+                          scrollY +
+                          Array.from(root.current!.children)
+                            .slice(0, (i + 1) % chapters.length)
+                            .reduce(
+                              (sum, node) =>
+                                sum + (node as HTMLElement).offsetHeight,
+                              0,
+                            ),
+                        behavior: matchMedia("(prefers-reduced-motion: reduce)")
+                          .matches
+                          ? "instant"
+                          : "smooth",
+                      });
+                  }}
+                >
+                  {i === 6 ? "Back to top ↑" : "Scroll ↓"}
+                </button>
+              </div>
+            </section>
+          );
+        })}
+      </div>
+      <dialog
+        className="zoomMovie"
+        ref={dialog}
+        aria-label="Meet our team"
+        onClose={(e) => e.currentTarget.querySelector("video")?.pause()}
+      >
+        <button onClick={() => dialog.current?.close()}>Close　×</button>
         <video
           controls
           playsInline
@@ -238,19 +199,7 @@ export default function About() {
           src="/team.mp4"
           aria-label="Meet our team"
         />
-      </section>
-      <section className="aClose">
-        <img src="/paper/5.webp" alt="" />
-        <div>
-          <small>06　/　Join us</small>
-          <h2>
-            Your story
-            <br />
-            goes here.
-          </h2>
-          <Link href="/contact?topic=join#message">Join the team　↗</Link>
-        </div>
-      </section>
-    </div>
+      </dialog>
+    </>
   );
 }
