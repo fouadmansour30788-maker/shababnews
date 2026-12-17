@@ -2,7 +2,9 @@
 import { useState, useRef } from "react";
 import { schools } from "@/lib/schools";
 import { universities } from "@/lib/universities";
+import { BookOpen, GraduationCap, HeartPulse, Landmark, Megaphone, Atom, ArrowUpRight, ChevronDown } from "lucide-react";
 import "./folio.css";
+import "./major-guide.css";
 
 export function Band({
   label,
@@ -254,45 +256,35 @@ export function Majors({ choose }: { choose: (s: string) => void }) {
     new Set(universities.flatMap((u) => u.majors)),
   ).sort();
   return (
-    <Band label="03　|　Academic pathways" title="Explore Majors">
-      <div className="folioPair">
-        <div className="orbit">
-          <Scene n={1} />
-          {[
-            "Education",
-            "Communication",
-            "Sciences",
-            "Public Health",
-            "Political Science",
-            "Literature & Humanities",
-          ].map((m, i) => (
-            <button
-              key={m}
-              style={{
-                left: 50 + 34 * Math.cos((i * Math.PI) / 3) + "%",
-                top: 50 + 36 * Math.sin((i * Math.PI) / 3) + "%",
-              }}
-              onClick={() => choose(m)}
-            >
-              {m}
-            </button>
-          ))}
+    <Band id="majors" label="03　|　Academic pathways" title="Explore Majors">
+      <div className="majorGuide">
+        <div className="majorPortrait">
+          <img src="/paper/7.webp" alt="Student studying outdoors on campus" loading="lazy" />
+          <div><strong>{list.length}</strong> majors across {universities.length} universities</div>
         </div>
-        <div>
-          <h3>Where can I study?</h3>
-          <p>Select a subject to see the universities that offer it.</p>
-          <select
-            aria-label="All majors"
-            value=""
-            onChange={(e) => choose(e.target.value)}
-          >
-            <option value="" disabled>
-              Choose a major
-            </option>
-            {list.map((m) => (
-              <option key={m}>{m}</option>
+        <div className="majorChoices">
+          <label htmlFor="major-choice">Where can I study?</label>
+          <p>Choose a major to see which universities offer it.</p>
+          <div className="majorMenu">
+            <select id="major-choice" value="" onChange={(e) => choose(e.target.value)}>
+              <option value="" disabled>Browse all {list.length} majors</option>
+              {list.map(m => <option key={m}>{m}</option>)}
+            </select>
+            <ChevronDown aria-hidden size={19}/>
+          </div>
+          <div className="majorLinks">
+            {([
+              ["Education", GraduationCap], ["Communication", Megaphone],
+              ["Sciences", Atom], ["Public Health", HeartPulse],
+              ["Political Science", Landmark], ["Literature & Humanities", BookOpen],
+            ] as const).map(([name, Icon]) => (
+              <button key={name} onClick={() => choose(name)}>
+                <Icon size={21} aria-hidden />
+                {name}
+                <ArrowUpRight size={18} aria-hidden/>
+              </button>
             ))}
-          </select>
+          </div>
         </div>
       </div>
     </Band>
