@@ -1,13 +1,17 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   motion,
   useScroll,
+  useSpring,
+  useMotionValue,
+  type MotionStyle,
   useTransform,
   useReducedMotion,
 } from "framer-motion";
 import "./feature.css";
 import "./paper.css";
+import "./depth.css";
 const pages = {
   about: [
     "01 | About us",
@@ -83,88 +87,196 @@ export default function Feature({
     target: ref,
     offset: ["start start", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
+  const { scrollYProgress: reading } = useScroll();
+  const mouseX = useMotionValue(0),
+    mouseY = useMotionValue(0);
+  const spring = { stiffness: 130, damping: 24 };
+  const x = useSpring(mouseX, spring),
+    y = useSpring(mouseY, spring);
+  const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 31 });
+  const progressWidth = useTransform(reading, [0, 1], ["0%", "100%"]);
+  useEffect(() => {
+    const main = ref.current?.closest("main");
+    if (!main) return;
+    const media = matchMedia(
+      "(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
+    );
+    let card: HTMLElement | null = null;
+    function reset() {
+      if (card) {
+        card.style.removeProperty("--pitch");
+        card.style.removeProperty("--yaw");
+        card.style.removeProperty("--light");
+        card.removeAttribute("data-tilting");
+        card = null;
+      }
+    }
+    function move(e: PointerEvent) {
+      if (!media.matches || e.pointerType !== "mouse") return;
+      const next = (e.target as Element).closest<HTMLElement>(
+        ".uniCards button,.reasons button,.mag-card,.folioStory,.poster,.riseLine article,.frames button,.routes a,.ev-thumb,.miniViews button",
+      );
+      if (next !== card) reset();
+      if (!next) return;
+      card = next;
+      const box = card.getBoundingClientRect();
+      const dx = (e.clientX - box.left) / box.width,
+        dy = (e.clientY - box.top) / box.height;
+      card.style.setProperty("--pitch", (0.5 - dy) * 15 + "deg");
+      card.style.setProperty("--yaw", (dx - 0.5) * 19 + "deg");
+      card.style.setProperty("--light", dx * 100 + "%");
+      card.dataset.tilting = "true";
+    }
+    main.addEventListener("pointermove", move);
+    main.addEventListener("pointerleave", reset);
+    window.addEventListener("scroll", reset, { passive: true });
+    return () => {
+      reset();
+      main.removeEventListener("pointermove", move);
+      main.removeEventListener("pointerleave", reset);
+      window.removeEventListener("scroll", reset);
+    };
+  }, []);
   const reduced = useReducedMotion();
   const [play, set] = useState(false);
   return (
-    <header ref={ref} className={"issueHero paperHero issue-" + page}>
-      <div className="paperCopy">
-        <small>
-          <b>{label.slice(0, 2)}</b>
-          {label.slice(2)}
-        </small>
-        <h1>
-          {first}{" "}
-          <span>
-            {last}
-            <b>.</b>
-          </span>
-        </h1>
-        <p>{body}</p>
-        {onStory ? (
-          <button className="inkBtn" onClick={onStory}>
-            {cta}　→
-          </button>
-        ) : (
-          <a className="inkBtn" href="#browse">
-            {cta}　→
-          </a>
-        )}
-        {page === "magazine" && (
-          <a className="paperLink" href="/about">
-            About us →
-          </a>
-        )}
-        {onSearch && (
-          <button className="paperLink" onClick={() => set(!play)}>
-            {play ? "Close film ×" : "Campus film ▶"}
-          </button>
-        )}
-      </div>
-      <motion.div className="paperArt" style={reduced || play ? {} : { y }}>
-        {play ? (
-          <video
-            autoPlay
-            controls
-            playsInline
-            src={page === "schools" ? "/schools-hero.mp4" : "/uni-hero.mp4"}
-          />
-        ) : (
-          <>
-            <img src={img} alt="" />
-            {page === "magazine" && (
-              <div className="mast">
-                <strong>
-                  ◆ SHABAB
-                  <br />　 NEWS
-                </strong>
-                <span>
-                  <b>06</b>
-                  <br />
-                  MAGAZINE<small>The student edition</small>
-                </span>
+    <>
+      <motion.div
+        aria-hidden
+        className="readEdge"
+        style={{ width: progressWidth }}
+      />
+      <motion.header
+        ref={ref}
+        className={"issueHero paperHero issue-" + page}
+        style={
+          reduced || play
+            ? {}
+            : ({ "--mx": x, "--my": y, "--depth": progress } as MotionStyle)
+        }
+        onPointerMove={(e) => {
+          if (e.pointerType !== "mouse" || reduced || play) return;
+          const box = e.currentTarget.getBoundingClientRect();
+          mouseX.set((2 * (e.clientX - box.left)) / box.width - 1);
+          mouseY.set((2 * (e.clientY - box.top)) / box.height - 1);
+        }}
+        onPointerLeave={() => {
+          mouseX.set(0);
+          mouseY.set(0);
+        }}
+      >
+        <div className="paperCopy">
+          <small>
+            <b>{label.slice(0, 2)}</b>
+            {label.slice(2)}
+          </small>
+          <h1>
+            {first}{" "}
+            <span>
+              {last}
+              <b>.</b>
+            </span>
+          </h1>
+          <p>{body}</p>
+          {onStory ? (
+            <button className="inkBtn" onClick={onStory}>
+              {cta}　→
+            </button>
+          ) : (
+            <a className="inkBtn" href="#browse">
+              {cta}　→
+            </a>
+          )}
+          {page === "magazine" && (
+            <a className="paperLink" href="/about">
+              About us →
+            </a>
+          )}
+          {onSearch && (
+            <button className="paperLink" onClick={() => set(!play)}>
+              {play ? "Close film ×" : "Campus film ▶"}
+            </button>
+          )}
+        </div>
+        <div className="paperArt">
+          {play ? (
+            <video
+              autoPlay
+              controls
+              playsInline
+              src={page === "schools" ? "/schools-hero.mp4" : "/uni-hero.mp4"}
+            />
+          ) : (
+            <>
+              {page !== "magazine" && <img src={img} alt="" />}
+              {page === "magazine" && (
+                <div className="bookObject">
+                  <div className="bookSpine" />
+                  <div className="bookLeaves" />
+                  <img src={img} alt="" />
+                  <div className="mast">
+                    <strong>
+                      ◆ SHABAB
+                      <br />　 NEWS
+                    </strong>
+                    <span>
+                      <b>06</b>
+                      <br />
+                      MAGAZINE<small>The student edition</small>
+                    </span>
+                  </div>
+                </div>
+              )}
+              {page === "contact" && (
+                <svg viewBox="0 0 500 200" aria-hidden>
+                  <path d="M0 180 Q65 102 190 130 C335 158 325 4 285 30 S308 141 390 7" />
+                </svg>
+              )}
+              {page === "events" && (
+                <a className="editionTicket" href="#browse">
+                  <small>SHABAB NEWS</small>
+                  <strong>
+                    Student
+                    <br />
+                    Talent Show
+                  </strong>
+                  TRIPOLI • 20 JUN
+                </a>
+              )}
+            </>
+          )}
+        </div>
+        {!play && (
+          <div className="floatingProp" aria-hidden>
+            {page === "contact" ? (
+              <div className="fold">
+                <span />
+                <span />
+                <span />
+              </div>
+            ) : page === "events" || page === "magazine" ? null : page ===
+              "news" ? (
+              <div className="viewfinder">
+                <span>● REC</span>
+              </div>
+            ) : (
+              <div className="instant">
+                <img
+                  src={
+                    page === "about"
+                      ? "/edition/0.webp"
+                      : page === "schools"
+                        ? "/paper/7.webp"
+                        : "/edition/3.webp"
+                  }
+                  alt=""
+                />
               </div>
             )}
-            {page === "contact" && (
-              <svg viewBox="0 0 500 200" aria-hidden>
-                <path d="M0 180 Q65 102 190 130 C335 158 325 4 285 30 S308 141 390 7" />
-              </svg>
-            )}
-            {page === "events" && (
-              <a className="editionTicket" href="#browse">
-                <small>SHABAB NEWS</small>
-                <strong>
-                  Student
-                  <br />
-                  Talent Show
-                </strong>
-                TRIPOLI • 20 JUN
-              </a>
-            )}
-          </>
+          </div>
         )}
-      </motion.div>
-    </header>
+      </motion.header>
+    </>
   );
 }
 export function Panorama() {
