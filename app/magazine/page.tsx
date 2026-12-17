@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import PageHero from '@/components/PageHero';
+import Feature from '@/components/Feature';
 
-const TEAL = '#15b3b8';
+
 
 interface Issue {
   month: string;
@@ -30,14 +30,9 @@ export default function MagazinePage() {
 
   return (
     <>
-      <PageHero
-        title="Magazine"
-        highlight="The"
-        teal
-        subtitle="Check out our latest issue. Each month, Shabab News brings Lebanon's students life-awareness articles, interviews and academic guidance — thousands of free copies, in print and online since 2001."
-      />
+      <Feature page="magazine" detail={`${issues.length} issues · 2019`} />
 
-      <section className="section" style={{ paddingTop: 44 }}>
+      <section id="browse" className="section" style={{ paddingTop: 44 }}>
         <div className="container">
           {/* Featured latest issue */}
           <motion.div
@@ -51,7 +46,7 @@ export default function MagazinePage() {
               <Cover issue={featured} index={0} big />
             </div>
             <div className="mag-feat-body">
-              <span className="scf-eyebrow"><i className="fas fa-star" /> Latest issue</span>
+              <span className="scf-eyebrow"><i className="fas fa-star" /> Featured issue</span>
               <h2 className="mag-feat-title">{featured.month} {featured.year} — {featured.theme}</h2>
               <p className="mag-feat-desc">{featured.desc}</p>
               <div className="mag-feat-meta">
@@ -60,7 +55,7 @@ export default function MagazinePage() {
                 <span><i className="fas fa-language" /> Arabic · French · English</span>
                 <span><i className="fas fa-download" /> Free</span>
               </div>
-              <button className="scf-btn" onClick={() => setOpen(featured)}>Read this issue</button>
+              <button className="scf-btn" onClick={() => setOpen(featured)}>Preview issue</button>
             </div>
           </motion.div>
 
@@ -114,7 +109,7 @@ export default function MagazinePage() {
                   animate={{ rotateY: -162 }}
                   transition={{ duration: 0.95, delay: 0.25, ease: [0.65, 0, 0.35, 1] }}
                 >
-                  <Cover issue={open} index={0} big />
+                  <Cover issue={open} index={issues.indexOf(open)} big />
                 </motion.div>
               </div>
 
@@ -133,8 +128,7 @@ export default function MagazinePage() {
                   <span><i className="fas fa-language" /> Arabic · French · English</span>
                 </div>
                 <div className="sc-mfoot" style={{ padding: 0, marginTop: 8 }}>
-                  <button className="btn btn-accent" style={{ background: TEAL }}><i className="fas fa-book-open" /> Read online</button>
-                  <button className="btn btn-ghost"><i className="fas fa-download" /> Download PDF</button>
+                  <a className="btn btn-accent" href={'mailto:Info@shababnews.net?subject='+encodeURIComponent('Request for Shabab News, '+open.month+' '+open.year)}>Request a copy ↗</a>
                 </div>
               </motion.div>
             </motion.div>
@@ -149,7 +143,7 @@ function Cover({ issue, index, big }: { issue: Issue; index: number; big?: boole
   const hues = ['#15b3b8', '#0e8f93', '#1ac4ca', '#0b7d81', '#19a9ae'];
   const base = hues[index % hues.length];
   return (
-    <div className={`mag-cover${big ? ' big' : ''}`} style={{ background: `linear-gradient(155deg, ${base}, #0b5e61)` }}>
+    <div className={`mag-cover${big ? ' big' : ''}`} style={{ background: `linear-gradient(175deg, #001b24aa, transparent 52%, #001721ed), url(/j${[3,4,2,0,1][index%5]}.webp) 70% center/cover, ${base}` }}>
       <div className="mag-cover-top">
         <span className="mag-cover-brand">SHABAB NEWS</span>
         <span className="mag-cover-free">FREE</span>

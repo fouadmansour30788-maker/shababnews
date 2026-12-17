@@ -2,9 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import PageHero from '@/components/PageHero';
+import Feature from '@/components/Feature';
 import SchoolTiltCard from '@/components/schools/SchoolTiltCard';
-import SchoolsHero from '@/components/schools/SchoolsHero';
 import { schools, schoolLanguages, type School } from '@/lib/schools';
 
 const TEAL = '#15b3b8';
@@ -51,21 +50,16 @@ export default function SchoolsPage() {
 
   return (
     <>
-      <PageHero
-        title="Directory"
-        highlight="Schools"
-        teal
-        subtitle="Explore the leading schools of North Lebanon — their programs, languages and admissions, all in one place. Tap any school to view its full profile."
-      />
+      <Feature page="schools" detail={`${schools.length} schools · ${avgRating} average rating`} />
 
-      <section className="section" style={{ paddingTop: 44 }}>
+      <section id="browse" className="section" style={{ paddingTop: 44 }}>
         <div className="container">
           {/* Search + language filter */}
           <div className="sc-toolbar">
             <div className="sc-search">
               <i className="fas fa-search" />
               <input
-                type="search"
+                type="search" aria-label="Search schools"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search by school, region or motto…"
@@ -75,7 +69,7 @@ export default function SchoolsPage() {
               {schoolLanguages.map((l) => (
                 <button
                   key={l}
-                  className={`sc-lang${lang === l ? ' on' : ''}`}
+                  aria-pressed={lang === l} className={`sc-lang${lang === l ? ' on' : ''}`}
                   onClick={() => setLang(l)}
                 >
                   {l}
@@ -85,11 +79,7 @@ export default function SchoolsPage() {
           </div>
 
           {/* Intro hero */}
-          <SchoolsHero
-            count={schools.length}
-            avgRating={avgRating}
-            onBrowse={() => document.getElementById('sc-grid-top')?.scrollIntoView({ behavior: 'smooth' })}
-          />
+          
 
           {/* Section label */}
           {filtered.length > 0 && (

@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import PageHero from '@/components/PageHero';
+import Feature from '@/components/Feature';
 import NewsTiltCard from '@/components/news/NewsTiltCard';
 import { universities } from '@/lib/universities';
 import { schools } from '@/lib/schools';
@@ -37,6 +37,10 @@ export default function NewsPage() {
   const [school, setSchool] = useState('0');
   const [cat, setCat] = useState('0');
 
+  const [query,search]=useState('');
+  const [active,show]=useState<NewsItem|null>(null);
+  const reader=useRef<HTMLDialogElement>(null);
+  function preview(item:NewsItem){show(item);reader.current?.showModal()}
   const featRef = useRef<HTMLAnchorElement>(null);
   const { scrollYProgress } = useScroll({ target: featRef, offset: ['start end', 'end start'] });
   const imgY = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
@@ -44,12 +48,13 @@ export default function NewsPage() {
   const filtered = useMemo(
     () =>
       newsItems.filter((n) => {
+        if (!n.title.toLowerCase().includes(query.trim().toLowerCase())) return false;
         if (uni !== '0') return n.uniId === Number(uni);
         if (school !== '0') return n.schoolId === Number(school);
         if (cat !== '0') return n.cat === cat;
         return true;
       }),
-    [uni, school, cat]
+    [uni, school, cat, query]
   );
 
   const count = (p: (n: NewsItem) => boolean) => newsItems.filter(p).length;
@@ -58,16 +63,13 @@ export default function NewsPage() {
 
   return (
     <>
-      <PageHero
-        title="Academic News"
-        teal
-        subtitle="Covering the most explicit academic news of universities, schools and institutions taking place daily — we keep you up-to-date with the latest announcements and stories."
-      />
+      <Feature page="news" />
 
-      <section className="section" style={{ paddingTop: 44 }}>
+      <section id="browse" className="section" style={{ paddingTop: 44 }}>
         <div className="container">
           {/* Filters */}
           <div className="nw2-bar">
+            <input type="search" className="nw2-sel" aria-label="Search headlines" placeholder="Search headlines" value={query} onChange={e=>search(e.target.value)}/>
             <span className="lbl">Browse</span>
             <select className="nw2-sel" value={uni} onChange={(e) => { setUni(e.target.value); setSchool('0'); setCat('0'); }}>
               <option value="0">All universities</option>
@@ -88,7 +90,7 @@ export default function NewsPage() {
             <motion.a
               key={`feat-${gridKey}-${featured.id}`}
               ref={featRef}
-              href="/news"
+              href="#news-preview" onClick={e=>{e.preventDefault();preview(featured)}}
               className="nw2-featured"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -101,7 +103,7 @@ export default function NewsPage() {
                 <span className="nw2-cat">{featured.cat}</span>
                 <h2 className="nw2-ftitle">{featured.title}</h2>
                 <span className="nw2-meta"><i className="far fa-calendar-alt" /> {featured.date}</span>
-                <span className="nw2-read">Read story <i className="fas fa-arrow-right" /></span>
+                <span className="nw2-read">View story <i className="fas fa-arrow-right" /></span>
               </div>
             </motion.a>
           )}
@@ -109,11 +111,22 @@ export default function NewsPage() {
           {/* Grid */}
           <div className="nw2-grid" key={gridKey} style={{ perspective: 1300 }}>
             {rest.map((n, i) => (
-              <NewsTiltCard key={n.id} item={n} index={i} />
+              <NewsTiltCard key={n.id} item={n} index={i} onOpen={()=>preview(n)} />
             ))}
             {filtered.length === 0 && <p className="nw2-empty">No news found for this selection.</p>}
           </div>
         </div>
+      <dialog ref={reader} id="news-preview" className="issueReader" aria-label="News preview">
+            <button onClick={()=>reader.current?.close()} aria-label="Close preview">×</button>
+            {active&&<>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={active.img} alt={active.title}/>
+              <small>{active.cat}　/　{active.date}</small>
+              <h2 dir="auto">{active.title}</h2>
+              <p>{active.uniId?universities.find(u=>u.id===active.uniId)?.name:schools.find(s=>s.id===active.schoolId)?.name}</p>
+              <a href={active.uniId?'/universities':'/schools'}>Explore the directory ↗</a>
+            </>}
+          </dialog>
       </section>
     </>
   );

@@ -11,7 +11,7 @@ export interface NewsCardData {
   video?: boolean;
 }
 
-export default function NewsTiltCard({ item, index }: { item: NewsCardData; index: number }) {
+export default function NewsTiltCard({ item, index, onOpen }: { item: NewsCardData; index: number; onOpen?:()=>void }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -32,7 +32,7 @@ export default function NewsTiltCard({ item, index }: { item: NewsCardData; inde
   return (
     <motion.a
       ref={ref}
-      href="/news"
+      href={onOpen?"#news-preview":"/news"} onClick={e=>{if(onOpen){e.preventDefault();onOpen()}}}
       className="nw2-card"
       onMouseMove={move}
       onMouseLeave={leave}
@@ -46,7 +46,7 @@ export default function NewsTiltCard({ item, index }: { item: NewsCardData; inde
         <span className="nw2-chip">{item.cat}</span>
         {item.video && <span className="nw2-play2"><i className="fas fa-play" /></span>}
         <div style={{ backgroundImage: `url('${item.img}')` }} />
-        <div className="ov"><span>Read story <i className="fas fa-arrow-right" /></span></div>
+        <div className="ov"><span>View story <i className="fas fa-arrow-right" /></span></div>
       </div>
       <div className="nw2-cbody" style={{ transform: 'translateZ(20px)' }}>
         <h3 className="nw2-ctitle">{item.title}</h3>

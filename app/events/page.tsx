@@ -2,9 +2,9 @@
 
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import PageHero from '@/components/PageHero';
+import Feature from '@/components/Feature';
 
-const TEAL = '#15b3b8';
+
 
 interface Ev {
   id: number;
@@ -70,15 +70,9 @@ export default function EventsPage() {
 
   return (
     <>
-      <PageHero
-        title="& Activities"
-        highlight="Events"
-        highlightLast
-        teal
-        subtitle="Get involved with your community. We cover academic programs, sports, workshops, networking and concerts — check the calendar for what's coming up."
-      />
+      <Feature page="events" />
 
-      <section className="section" style={{ paddingTop: 44 }}>
+      <section id="browse" className="section" style={{ paddingTop: 44 }}>
         <div className="container">
           <div className="ev-layout">
             {/* Calendar */}
@@ -118,7 +112,7 @@ export default function EventsPage() {
             {/* Upcoming list */}
             <div style={{ flex: 1, minWidth: 0 }}>
               <div className="sc-grid-head" style={{ marginBottom: 18 }}>
-                <h2>{selected ? 'Events on this day' : 'Upcoming events'}</h2>
+                <h2>{selected ? 'Events on this day' : 'Event archive'}</h2>
                 <span>{list.length} {list.length === 1 ? 'event' : 'events'}</span>
               </div>
 
@@ -151,7 +145,7 @@ export default function EventsPage() {
                           <span className={`ev-left${dl >= 0 && dl <= 7 ? ' soon' : ''}`}>
                             {dl > 0 ? `${dl} day${dl === 1 ? '' : 's'} left` : dl === 0 ? 'Today' : 'Past'}
                           </span>
-                          <button className="ev-cta" style={{ background: TEAL }}>{e.cta} <i className="fas fa-arrow-right" /></button>
+                          <a className="ev-cta" href={'mailto:Info@shababnews.net?subject='+encodeURIComponent('Enquiry about '+e.title)}>{dl<0?'Ask about this event':'Enquire'} ↗</a>
                         </div>
                       </div>
                     </motion.article>

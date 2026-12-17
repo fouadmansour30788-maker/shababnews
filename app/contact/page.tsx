@@ -1,4 +1,4 @@
-import PageHero from '@/components/PageHero';
+import Feature from '@/components/Feature';
 import ContactForm from '@/components/ContactForm';
 
 export const metadata = { title: 'Contact Us — Shababnews' };
@@ -17,25 +17,10 @@ const faqs = [
 export default function ContactPage() {
   return (
     <>
-      <PageHero
-        highlight="Get in"
-        title="touch"
-        highlightLast
-        teal
-        subtitle="Stay connected & get published! Here's your chance to get connected with us — and with all our readers across North Lebanon."
-      />
+      <Feature page="contact" />
 
-      <section className="section" style={{ paddingTop: 40 }}>
+      <section id="browse" className="section" style={{ paddingTop: 40 }}>
         <div className="container">
-          <div className="section-header" style={{ textAlign: 'center', marginBottom: 36 }}>
-            <h2 className="section-title" style={{ color: '#15b3b8' }}>
-              We&apos;d <i className="fas fa-heart" style={{ color: '#ef5b6b', fontSize: 24 }} /> to help!
-            </h2>
-            <p style={{ fontSize: 14.5, color: 'var(--text-2)', marginTop: 8 }}>
-              Reach us by email, phone, or the form below — we usually reply within 24 hours.
-            </p>
-          </div>
-
           <div className="contact-layout">
             <div className="contact-cards">
               <div className="contact-card">
@@ -83,11 +68,11 @@ export default function ContactPage() {
       </section>
 
       {/* Office / map */}
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section id="office" className="section" style={{ paddingTop: 0 }}>
         <div className="container">
           <div className="section-header" style={{ textAlign: 'left', marginBottom: 22 }}>
             <div className="section-tag">Our office</div>
-            <h2 className="section-title" style={{ color: '#15b3b8' }}>Don&apos;t hesitate to visit us</h2>
+            <h2 className="section-title" style={{ color: '#15b3b8' }}>Visit our Tripoli office</h2>
           </div>
           <div style={{ borderRadius: 'var(--radius)', overflow: 'hidden', border: '1px solid var(--glass-border)', boxShadow: 'var(--glass-shadow)' }}>
             <iframe

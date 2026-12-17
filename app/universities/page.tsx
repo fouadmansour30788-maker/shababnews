@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import PageHero from '@/components/PageHero';
+import Feature from '@/components/Feature';
 import { universities, uniTypes, type University } from '@/lib/universities';
 
 const TEAL = '#15b3b8';
@@ -14,11 +14,6 @@ const LOGOS: Record<number, string> = {
   14: 'ulf.jpg', 15: 'usf.jpg', 16: 'balamand.jpg',
 };
 const logoOf = (u: University) => (LOGOS[u.id] ? `/logos/${LOGOS[u.id]}` : '');
-
-const float = (delay = 0, dist = 12) => ({
-  animate: { y: [0, -dist, 0] },
-  transition: { duration: 5.5, repeat: Infinity, ease: 'easeInOut' as const, delay },
-});
 
 function mapSrc(u: University) {
   return `https://www.google.com/maps?q=${encodeURIComponent(`${u.name}, ${u.location}, Lebanon`)}&output=embed`;
@@ -47,31 +42,22 @@ export default function UniversitiesPage() {
 
   return (
     <>
-      <PageHero
-        title="Directory"
-        highlight="Universities"
-        teal
-        subtitle="The complete guide to North Lebanon's universities — faculties, majors, admissions and contacts, sourced from the Shabab News university guide. Tap any university for its full profile."
-      />
+      <Feature page="universities" detail={`${universities.length} universities · ${totalMajors} major listings`} />
 
-      <section className="section" style={{ paddingTop: 44 }}>
+      <section id="browse" className="section" style={{ paddingTop: 44 }}>
         <div className="container">
           {/* Hero */}
-          <UniHero
-            count={universities.length}
-            majors={totalMajors}
-            onBrowse={() => document.getElementById('uni-grid-top')?.scrollIntoView({ behavior: 'smooth' })}
-          />
+          
 
           {/* Search + type filter */}
           <div className="sc-toolbar">
             <div className="sc-search">
               <i className="fas fa-search" />
-              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by university, city or major…" />
+              <input type="search" aria-label="Search universities" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by university, city or major…" />
             </div>
             <div className="sc-langs">
               {uniTypes.map((t) => (
-                <button key={t} className={`sc-lang${type === t ? ' on' : ''}`} onClick={() => setType(t)}>{t}</button>
+                <button key={t} aria-pressed={type === t} className={`sc-lang${type === t ? ' on' : ''}`} onClick={() => setType(t)}>{t}</button>
               ))}
             </div>
           </div>
@@ -96,45 +82,6 @@ export default function UniversitiesPage() {
         {active && <UniModal uni={active} onClose={() => setActive(null)} />}
       </AnimatePresence>
     </>
-  );
-}
-
-function UniHero({ count, majors, onBrowse }: { count: number; majors: number; onBrowse: () => void }) {
-  return (
-    <motion.div className="scf" initial={{ opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
-      <div className="scf-body">
-        <span className="scf-eyebrow"><i className="fas fa-graduation-cap" /> University guide</span>
-        <h2 className="scf-title">Your path to<br />higher education</h2>
-        <p className="scf-lead">
-          From engineering to medicine, business to fine arts — compare faculties, majors and admissions
-          across North Lebanon&apos;s universities, all in one trusted guide.
-        </p>
-        <div className="scf-cta-row">
-          <button className="scf-btn" onClick={onBrowse}>Browse universities</button>
-          <a className="scf-play" href="/news"><span className="dot"><i className="fas fa-play" /></span> Watch campus tours</a>
-        </div>
-        <div className="scf-mini">
-          <span><i className="fas fa-map-marker-alt" /> Tripoli · Koura · Zgharta · Batroun</span>
-          <span><i className="fas fa-book" /> {majors}+ majors</span>
-        </div>
-      </div>
-
-      <div className="scf-visual">
-        <div className="scf-blob" />
-        <div className="scf-circle-wrap">
-          <motion.div className="scf-circlevid" {...float(0, 10)}>
-            <video src="/uni-hero.mp4" autoPlay muted loop playsInline />
-          </motion.div>
-        </div>
-        <motion.span className="scf-chip c1" {...float(0.6)}><i className="fas fa-graduation-cap" /></motion.span>
-        <motion.span className="scf-chip c2" {...float(1.1)}><i className="fas fa-university" /></motion.span>
-        <motion.div className="scf-pill p-rating" {...float(0.3, 9)}><i className="fas fa-university" /> {count} universities</motion.div>
-        <motion.div className="scf-pill p-students" {...float(0.9, 9)}>
-          <i className="fas fa-book" />
-          <div><b>{majors}+ majors</b><span>across every faculty</span></div>
-        </motion.div>
-      </div>
-    </motion.div>
   );
 }
 

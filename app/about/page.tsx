@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import PageHero from '@/components/PageHero';
+import Feature from '@/components/Feature';
 import Counter from '@/components/ui/Counter';
 
 export const metadata = { title: 'About Us — Shababnews' };
@@ -19,20 +19,14 @@ const tealSpan = { background: 'none', WebkitTextFillColor: '#15b3b8', color: '#
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        highlight="A story of"
-        title="youth & belief"
-        teal
-        subtitle="For more than two decades, Shabab News has stood beside Lebanon's young people — telling their stories and opening doors to their future."
-      />
+      <Feature page="about" />
 
       {/* Manifesto statement */}
-      <section className="section">
+      <section id="browse" className="section">
         <div className="container">
           <p className="story-lead">Why we exist</p>
           <p className="story-statement">
-            Since 2001, we&apos;ve held onto one simple belief — that every young person in Lebanon deserves to be{' '}
-            <span className="hl">seen, heard, and empowered</span> on the way to their future.
+            Young people in Lebanon deserve a place to <span className="hl">tell their own stories.</span>
           </p>
         </div>
       </section>
@@ -75,10 +69,10 @@ export default function AboutPage() {
       {/* Journey */}
       <section className="section">
         <div className="container">
-          <div className="section-header" style={{ textAlign: 'left' }}><div className="section-tag">Our Journey</div><h2 className="section-title" style={teal}>Two decades, <span style={tealSpan}>one mission</span></h2></div>
+          <div className="section-header" style={{ textAlign: 'left' }}><div className="section-tag">Our Journey</div><h2 className="section-title" style={teal}>Our journey, <span style={tealSpan}>one mission</span></h2></div>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             {milestones.map((m, i) => (
-              <div key={m.title} style={{ display: 'flex', gap: 22, paddingBottom: i < milestones.length - 1 ? 26 : 0 }}>
+              <div className="issueMilestone" key={m.title} style={{ display: 'flex', gap: 22, paddingBottom: i < milestones.length - 1 ? 26 : 0 }}>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 4 }}>
                   <span style={{ width: 14, height: 14, borderRadius: '50%', background: 'var(--accent)', flexShrink: 0, boxShadow: '0 0 0 4px rgba(14,165,170,.15)' }} />
                   {i < milestones.length - 1 && <span style={{ width: 2, flex: 1, background: 'var(--glass-border)', marginTop: 6 }} />}
@@ -113,7 +107,7 @@ export default function AboutPage() {
           <div className="about-grid">
             <div className="about-visual">
               <div style={{ position: 'relative', borderRadius: 'var(--radius)', overflow: 'hidden', border: '1px solid var(--glass-border)', boxShadow: 'var(--glass-shadow)' }}>
-                <video src="/team.mp4" autoPlay muted loop playsInline style={{ width: '100%', display: 'block', aspectRatio: '4/3', objectFit: 'cover' }} />
+                <video src="/team.mp4" controls muted playsInline preload="metadata" poster="/j2.webp" style={{ width: '100%', display: 'block', aspectRatio: '4/3', objectFit: 'cover' }} />
                 <span style={{ position: 'absolute', bottom: 12, right: 12, background: 'rgba(255,255,255,.95)', borderRadius: 8, padding: '6px 10px', boxShadow: '0 6px 16px -8px rgba(13,22,40,.4)' }}>
                   <img src="/logo.jpg" alt="Shababnews" style={{ height: 18, display: 'block' }} />
                 </span>
