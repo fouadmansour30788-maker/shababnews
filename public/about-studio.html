@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Shabab News • About us design studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      font-style: normal;
+    }
+    body {
+      font:
+        16px Arial,
+        sans-serif;
+      background: #f6f2e9;
+      color: #171d1c;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    header,
+    footer,
+    .cap,
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header {
+      padding: 30px 5vw;
+      border-bottom: 1px solid #21302c30;
+    }
+    header b,
+    .bar b {
+      font-weight: 1000;
+      letter-spacing: -0.06em;
+      line-height: 0.82;
+    }
+    b span,
+    .cap span {
+      color: #00877e;
+    }
+    .gallery {
+      padding: 4vw 5vw 6vw;
+    }
+    .gallery h1 {
+      font-size: clamp(40px, 6vw, 110px);
+      letter-spacing: -0.075em;
+      line-height: 1;
+    }
+    .gallery p {
+      margin: 15px 0 36px;
+      line-height: 1.5;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3vw;
+    }
+    .card {
+      min-width: 0;
+      transition: translate 0.3s;
+    }
+    .card:hover {
+      translate: 0 -5px;
+    }
+    .cap {
+      font-size: clamp(15px, 1.6vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      padding: 15px 0;
+    }
+    .cap span {
+      margin-right: 10px;
+    }
+    .scene {
+      container-type: size;
+      position: relative;
+      height: 100svh;
+      overflow: hidden;
+      isolation: isolate;
+      background: #0a1718;
+      color: white;
+      --s: 0;
+      --x: 0;
+      --teal: #51f1d5;
+    }
+    .card .scene {
+      height: auto;
+      aspect-ratio: 1.65;
+      border-radius: 10px;
+    }
+    .scene img {
+      object-fit: cover;
+      display: block;
+    }
+    .back,
+    .veil {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -4;
+    }
+    .back {
+      transform: scale(1.16) translateY(calc(var(--s) * 9%));
+    }
+    .veil {
+      z-index: -3;
+      background:
+        linear-gradient(90deg, #051517d9, transparent 90%),
+        linear-gradient(0deg, #07141180, transparent);
+    }
+    .bar {
+      position: absolute;
+      inset: 5% 5% auto;
+      font-size: 1.55cqw;
+      z-index: 4;
+    }
+    .bar small,
+    .tag,
+    .folio {
+      font: bold 1cqw monospace;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .folio {
+      position: absolute;
+      bottom: 5%;
+      left: 5%;
+      right: 5%;
+      display: flex;
+      justify-content: space-between;
+      z-index: 3;
+    }
+    .copy {
+      position: absolute;
+      top: 50%;
+      left: 7%;
+      translate: 0 -50%;
+      width: 50%;
+      z-index: 2;
+    }
+    .copy h2 {
+      font-size: min(8.3cqw, 14cqh);
+      line-height: 0.9;
+      letter-spacing: -0.075em;
+      font-weight: 1000;
+      margin: 2cqw 0;
+    }
+    .copy p {
+      font-size: 1.52cqw;
+      line-height: 1.42;
+      max-width: 33cqw;
+    }
+    .tag {
+      color: var(--teal);
+    }
+    .tile {
+      position: absolute;
+      box-shadow: 0 1.6cqw 3cqw #0005;
+      transform: perspective(90cqw)
+        translate3d(
+          calc(var(--x) * 2cqw),
+          calc(var(--s) * var(--speed, 15cqh)),
+          0
+        )
+        rotateY(var(--y, 0deg)) rotate(var(--r, 0deg));
+      width: var(--w, 30%);
+      height: var(--h, 60%);
+      left: var(--l, 60%);
+      top: var(--t, 20%);
+    }
+    .tile img {
+      width: 100%;
+      height: 100%;
+    }
+    .tile:nth-of-type(even) {
+      --speed: -18cqh;
+    }
+    .round {
+      position: absolute;
+      border: 1px solid currentColor;
+      color: var(--teal);
+      font-size: 1.28cqw;
+      border-radius: 50%;
+      width: 10cqw;
+      aspect-ratio: 1;
+      display: grid;
+      place-content: center;
+      font-weight: 900;
+      text-align: center;
+      rotate: 14deg;
+      right: 6%;
+      bottom: 13%;
+      z-index: 3;
+    }
+    .c1 .back {
+      filter: brightness(0.64) saturate(0.65);
+    }
+    .c1 .tile {
+      border: 0.42cqw solid #fff3d7;
+    }
+    .c1 .round {
+      background: #00877e;
+      color: white;
+      border: 0.35cqw double;
+    }
+    .c1 .copy h2 {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.065em;
+    }
+    .c1 .veil {
+      background: linear-gradient(90deg, #16100bea, #29170120);
+    }
+    .c2 .veil {
+      background: linear-gradient(90deg, #002f37dc, #02414112);
+    }
+    .c2 svg {
+      position: absolute;
+      height: 75%;
+      top: 12%;
+      right: 8%;
+      filter: drop-shadow(0 3px 10px #00292677);
+      transform: translateY(calc(var(--s) * -8%));
+    }
+    .c2 path.route {
+      stroke-dasharray: 500;
+      stroke-dashoffset: calc(130 * var(--s));
+    }
+    .c2 .tag {
+      border-left: 3px solid;
+      padding-left: 1cqw;
+    }
+    .c3 {
+      background: #f5f0df;
+      color: #101511;
+      --teal: #007975;
+    }
+    .c3 .copy {
+      left: 5%;
+      width: 90%;
+    }
+    .c3 .copy h2 {
+      font-size: min(15cqw, 23cqh);
+      line-height: 0.78;
+      letter-spacing: -0.09em;
+      text-transform: uppercase;
+      background:
+        linear-gradient(#001f1d44, #001f1d55),
+        var(--image) center/cover;
+      background-clip: text;
+      color: transparent;
+      transform: translateX(calc(var(--s) * -14%));
+      margin: 3cqw 0;
+    }
+    .c3 .copy p {
+      max-width: 65cqw;
+    }
+    .c3:nth-child(even) {
+      background: #00a790;
+      color: #091f1c;
+      --teal: #fff;
+    }
+    .c3 .tile {
+      box-shadow: none;
+    }
+    .c4 {
+      background: radial-gradient(ellipse at center, #384b55, #0b1018 75%);
+    }
+    .c4 .tile {
+      border: 0.15cqw solid #fff6;
+      box-shadow: 0 1vw 4vw #0009;
+      translate: 0 0;
+      scale: calc(1 + var(--s) * 0.35);
+    }
+    .c4 .copy,
+    .c8 .copy {
+      text-align: center;
+      left: 24%;
+      width: 52%;
+    }
+    .c4 .copy h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: 7.4cqw;
+    }
+    .c4 .copy p,
+    .c8 .copy p {
+      margin: auto;
+    }
+    .c4 .copy {
+      text-shadow: 0 2px 20px #000;
+    }
+    .c5 {
+      background:
+        radial-gradient(#7e644c2e 0.09cqw, transparent 0.1cqw) 0 0/1.4cqw 1.4cqw,
+        #f6e8ce;
+      color: #25241f;
+      --teal: #007e75;
+    }
+    .c5 .tile {
+      padding: 1cqw 1cqw 3cqw;
+      background: #fffcf1;
+    }
+    .c5 .tile:after {
+      content: "";
+      position: absolute;
+      width: 42%;
+      height: 9%;
+      background: #e0c289cb;
+      top: -4%;
+      left: 26%;
+      rotate: -6deg;
+    }
+    .c5 .copy h2 {
+      rotate: -3deg;
+      text-decoration: underline 0.4cqw #00a699;
+      text-underline-offset: 0.55cqw;
+      line-height: 1;
+    }
+    .c5 .round {
+      background: #ffca40;
+      color: #151716;
+      border: 0;
+      border-radius: 0;
+      clip-path: polygon(
+        50% 0,
+        62% 14%,
+        80% 5%,
+        85% 24%,
+        100% 30%,
+        90% 50%,
+        100% 70%,
+        82% 76%,
+        78% 98%,
+        58% 88%,
+        42% 100%,
+        30% 86%,
+        10% 91%,
+        13% 70%,
+        0 60%,
+        10% 42%,
+        0 25%,
+        20% 22%,
+        30% 3%,
+        42% 14%
+      );
+    }
+    .c6 {
+      background: #211e1b;
+      color: #ffe9c4;
+      --teal: #ffaa41;
+    }
+    .c6 .back {
+      left: 50%;
+      width: 50%;
+      filter: sepia(0.9);
+      transform: translateY(calc(var(--s) * 12%)) scale(1.25);
+    }
+    .c6 .veil {
+      background: linear-gradient(90deg, #161514 44%, transparent 90%);
+    }
+    .c6 .copy h2 {
+      font-family: monospace;
+      font-size: 7cqw;
+    }
+    .year {
+      position: absolute;
+      right: 3%;
+      bottom: 8%;
+      font: 900 13cqw/0.9 Arial;
+      letter-spacing: -0.1em;
+      color: #ffb34f;
+      text-shadow: 0 5px 25px #000;
+      transform: translateY(calc(var(--s) * -60%));
+    }
+    .c6:nth-child(n + 4) .back {
+      filter: none;
+    }
+    .c6:nth-child(n + 4) {
+      --teal: #60f2dc;
+      background: #001715;
+    }
+    .c6:nth-child(n + 4) .year {
+      color: #60f2dc;
+    }
+    .c7 .back {
+      filter: brightness(0.55);
+      transform: scale(calc(1 + var(--s) * 1.5));
+    }
+    .c7 .portal {
+      position: absolute;
+      left: 53%;
+      top: 50%;
+      translate: 0 -50%;
+      width: 42cqw;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1cqw solid #071414;
+      outline: 1px solid #acf9e8;
+      box-shadow:
+        0 0 0 1.6cqw #091310,
+        0 0 0 1.68cqw #fff8,
+        0 0 0 3cqw #111c1d99,
+        0 2cqw 6cqw #000;
+      scale: calc(1 + var(--s) * 3);
+      z-index: -1;
+    }
+    .portal img {
+      width: 100%;
+      height: 100%;
+    }
+    .portal:after {
+      content: "+";
+      font: 3cqw monospace;
+      position: absolute;
+      inset: 12%;
+      border: 1px solid #fff9;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+    .c7 .copy {
+      text-shadow: 0 2px 18px #001b1e;
+      opacity: calc(1 - var(--s) * 1.7);
+    }
+    .c8 {
+      background: #003f3c;
+    }
+    .c8 .copy h2 {
+      text-transform: uppercase;
+      font-size: min(10cqw, 16cqh);
+      letter-spacing: -0.09em;
+    }
+    .c8 .back {
+      filter: brightness(0.38);
+      transform: scale(calc(1.05 + var(--s) * 0.65));
+    }
+    .c8 .tile {
+      scale: calc(1 + var(--s) * 0.5);
+    }
+    .c8 .copy {
+      left: 15%;
+      width: 70%;
+    }
+    .c8 .veil {
+      background: #002b2877;
+    }
+    footer {
+      padding: 36px 5%;
+      background: #0c1e1a;
+      color: white;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    footer a,
+    .switch a {
+      font-weight: 700;
+    }
+    .switch {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      translate: -50%;
+      background: #fffdf3;
+      color: #102522;
+      box-shadow: 0 5px 25px #0003;
+      padding: 12px 20px;
+      border-radius: 40px;
+      display: flex;
+      gap: 20px;
+      white-space: nowrap;
+      z-index: 10;
+      font-size: 14px;
+    }
+    .switch a:hover {
+      color: #008b7c;
+    }
+    footer {
+      padding-bottom: 95px;
+    }
+    .card:focus-visible {
+      outline: 4px solid teal;
+    }
+    @media (max-width: 740px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery {
+        padding-top: 35px;
+      }
+      header {
+        font-size: 13px;
+      }
+      main .bar {
+        font-size: 4cqw;
+      }
+      main .bar small,
+      main .tag,
+      main .folio {
+        font-size: 10px;
+      }
+      main .folio {
+        bottom: 10%;
+      }
+      main .copy {
+        width: 86%;
+        left: 7%;
+        top: 16%;
+        translate: 0;
+      }
+      main .copy h2,
+      main .c4 .copy h2 {
+        font-size: min(14cqw, 9cqh);
+        margin: 16px 0;
+      }
+      main .copy p {
+        font-size: 15px;
+        max-width: 100%;
+      }
+      main .tile {
+        top: 58%;
+        height: 27%;
+        width: 43%;
+        left: 44%;
+      }
+      main .tile:first-of-type {
+        left: 12%;
+        top: 55%;
+      }
+      main .tile:nth-of-type(3) {
+        width: 28%;
+        left: 36%;
+        top: 67%;
+        height: 17%;
+      }
+      main .round {
+        width: 20cqw;
+        font-size: 3cqw;
+        bottom: 16%;
+      }
+      main .c2 svg {
+        top: auto;
+        bottom: 11%;
+        height: 39%;
+        right: 23%;
+      }
+      main .c3 .copy {
+        top: 27%;
+      }
+      main .c3 .copy h2 {
+        font-size: 15cqw;
+        line-height: 0.93;
+      }
+      main .c3 .tile {
+        height: 23%;
+        top: 62%;
+        left: 50%;
+      }
+      main .c6 .back {
+        inset: 45% 0 0;
+        width: 100%;
+        height: 55%;
+      }
+      main .c6 .veil {
+        background: linear-gradient(#161514 39%, transparent 80%);
+      }
+      main .year {
+        bottom: 15%;
+        right: 8%;
+        font-size: 24cqw;
+      }
+      main .c7 .portal {
+        width: min(70cqw, 36cqh);
+        left: 50%;
+        top: 68%;
+        translate: -50% -50%;
+      }
+      main .scene {
+        min-height: 720px;
+      }
+      main .c8 .copy h2 {
+        font-size: 13cqw;
+      }
+      main .c7 .veil {
+        background: #001516ad;
+      }
+    }
+    .cap:after {
+      content: "→";
+      font-family: Arial;
+    }
+    .c3:not(:first-child) .copy h2 {
+      font-size: min(12cqw, 19cqh);
+    }
+    @media (min-width: 741px) {
+      main .scene {
+        min-height: 48vw;
+      }
+      .c4 .copy h2 {
+        font-size: 6.6cqw;
+      }
+      .c8 .copy h2 {
+        font-size: min(8.2cqw, 14cqh);
+      }
+    }
+    @media (max-width: 740px) {
+      main .c2 .veil {
+        background: linear-gradient(#042627ef, #05201fb3 40%, transparent 80%);
+      }
+      main .c3 .copy {
+        top: 20%;
+      }
+      main .c4 .copy h2 {
+        font-size: 12cqw;
+      }
+      main .scene {
+        min-height: max(760px, 150vw);
+      }
+      main .c8 .copy h2 {
+        font-size: 12cqw;
+      }
+      main .c3 .copy h2 {
+        font-size: 13cqw;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      main.zoom .scene {
+        position: sticky;
+        top: 0;
+      }
+      main.zoom {
+        position: relative;
+      }
+      main.zoom > .scene:not(:first-child) {
+        transform: translateY(calc(-1 * var(--rise, 0px)));
+      }
+      main.zoom > .scene:not(:first-child) {
+        clip-path: circle(calc(var(--reveal, 0) * 110vmax) at 74% 50%);
+      }
+      main.zoom .scene:last-of-type {
+        cursor: pointer;
+      }
+      main.zoom .scene .portal {
+        scale: calc(1 + var(--s) * 2);
+      }
+      @media (max-width: 740px) {
+        main.zoom > .scene:not(:first-child) {
+          clip-path: circle(calc(var(--reveal, 0) * 110vmax) at 50% 68%);
+        }
+      }
+    }
+  </style>
+  <body>
+    <div id="app"></div>
+    <script>
+      const names = [
+        "3D Newsroom",
+        "Lebanese Journey",
+        "Giant Typography",
+        "Floating Gallery",
+        "Student Scrapbook",
+        "Through the Decades",
+        "Infinite Zoom",
+        "Type × Gallery × Zoom",
+      ];
+      const headlines = [
+        "Inside the<br>newsroom.",
+        "It started<br>in Tripoli.",
+        "Student<br>voices.",
+        "Faces of<br>Shabab.",
+        "Our story<br>so far.",
+        "The first<br>edition.",
+        "Look<br>closer.",
+        "We are<br>Shabab.",
+      ];
+      const img = (n) =>
+        n === 16
+          ? "firas.jpg"
+          : (n < 8 ? "edition/" : "paper/") + (n % 8) + ".webp";
+      const stories = [
+        [
+          "About us　 /　 Est. 2001",
+          "",
+          "Shabab News is a Lebanese student publication founded in Tripoli. We report on life in schools and universities across Lebanon.",
+          7,
+        ],
+        [
+          "Origins　 /　 Tripoli",
+          "Free to<br>read.",
+          "In 2001, Firas Mawlawi launched Shabab News. Schools passed out free copies of the monthly magazine.",
+          8,
+        ],
+        [
+          "Our founder　 /　 Firas Mawlawi",
+          "A place<br>to speak.",
+          "“Every student deserves a platform that works for them. This is our gift to Lebanon’s next generation.”",
+          16,
+        ],
+        [
+          "On campus　 /　 Lebanon",
+          "In their<br>words.",
+          "Students brought their achievements, questions and ideas to the page. Their stories connected classrooms across Lebanon.",
+          13,
+        ],
+        [
+          "Digital　 /　 Our newsroom",
+          "Print to<br>phone.",
+          "The magazine moved online. Students can now read an interview between classes or watch a campus story on the way home.",
+          1,
+        ],
+        [
+          "Our impact　 /　 The team",
+          "50K+<br>readers.",
+          "More than 20 team members bring student reporting to life. Shabab News has published over 500 articles and connected with more than 200 institutions.",
+          0,
+        ],
+        [
+          "Join us　 /　 Next edition",
+          "Your turn<br>to tell it.",
+          "Pitch a story from your school, photograph a campus event or join our student newsroom.",
+          3,
+        ],
+      ];
+      const map =
+        '<svg viewBox="0 0 270 390" aria-hidden="true"><path fill="#002c30bf" stroke="#abffea" stroke-width="1.4" d="M142 13L185 25 213 14 230 47 208 70 251 102 229 126 240 145 187 178 180 213 140 253 123 290 84 315 71 355 28 375 12 348 41 301 47 242 71 203 98 175 96 134 120 112 125 78 155 48Z"/><path class="route" d="M146 66Q176 138 104 148T72 225Q134 258 47 316" fill="none" stroke="#52ffdf" stroke-width="3"/>' +
+        [
+          [146, 66, "Tripoli"],
+          [104, 148, "Byblos"],
+          [72, 225, "Beirut"],
+          [47, 316, "Sidon"],
+        ]
+          .map(
+            ([x, y, t]) =>
+              '<circle cx="' +
+              x +
+              '" cy="' +
+              y +
+              '" r="11" fill="#4fffe850"/><circle cx="' +
+              x +
+              '" cy="' +
+              y +
+              '" r="5" fill="#7fffe4"/><text x="' +
+              (x + 16) +
+              '" y="' +
+              (y + 5) +
+              '" fill="#fff" font-size="13" font-weight="bold">' +
+              t +
+              "</text>",
+          )
+          .join("") +
+        "</svg>";
+      function scene(n, i = 0) {
+        let [tag, h, p, k] = stories[i],
+          s = "",
+          pic = i ? k : [5, 7, 2, 11, 13, 8, 7, 3][n - 1],
+          next = stories[(i + 1) % 7][3];
+        function tile(id, l, t, w, height, r, y = 0) {
+          return (
+            '<figure class="tile" style="--l:' +
+            l +
+            "%;--t:" +
+            t +
+            "%;--w:" +
+            w +
+            "%;--h:" +
+            height +
+            "%;--r:" +
+            r +
+            "deg;--y:" +
+            y +
+            'deg"><img alt="" src="' +
+            img(id) +
+            '"></figure>'
+          );
+        }
+        if ([1, 2, 6, 7, 8].includes(n))
+          s =
+            '<img class="back" alt="" src="' +
+            img(n === 2 ? 7 : pic) +
+            '"><div class="veil"></div>';
+        if (n === 1)
+          s +=
+            tile(i ? next : 0, 70, 12, 25, 38, 12) +
+            tile(i ? k : 8, 55, 20, 30, 64, -9, 15) +
+            '<div class="round">SHABAB<br>NEWS</div>';
+        if (n === 2) s += i ? tile(k, 59, 20, 34, 60, 3) : map;
+        if (n === 3) s += tile(i ? k : 11, 79, 23, 15, 41, 7);
+        if (n === 4 || n === 8)
+          s +=
+            tile(pic, 2, 17, 19, 45, -5, 24) +
+            tile(i ? next : 12, 78, 39, 20, 49, 6, -26) +
+            tile(i ? 2 : 0, 15, 69, 12, 22, 4, 8);
+        if (n === 5)
+          s +=
+            tile(i ? next : 8, 51, 14, 30, 57, -11) +
+            tile(pic, 65, 27, 27, 56, 10) +
+            '<div class="round">✦<br>SHABAB</div>';
+        if (n === 6)
+          s +=
+            '<div class="year">' +
+            ["2001", "PRINT", "01", "CAMPUS", "WEB", "NOW", "NEXT"][i] +
+            "</div>";
+        if (n === 7)
+          s +=
+            '<div class="portal"><img alt="" src="' +
+            img(i ? k : 12) +
+            '"></div>';
+        return (
+          '<section class="scene c' +
+          n +
+          '" style="--image:url(' +
+          img(pic) +
+          ')"><div class="bar"><b>SHABAB<br>NEWS<span>.</span></b><small>Lebanon　 /　 About us</small></div>' +
+          s +
+          '<div class="copy"><div class="tag">' +
+          tag +
+          "</div><h2>" +
+          (i ? h : headlines[n - 1]) +
+          "</h2><p>" +
+          p +
+          '</p></div><div class="folio"><span>0' +
+          (i + 1) +
+          "　 ───　 07</span>" +
+          (i === 6 ? "Join the team　↗" : "Scroll　↓") +
+          "</div></section>"
+        );
+      }
+      const app = document.getElementById("app");
+      function render() {
+        const n = Number(location.hash.slice(1));
+        if (!names[n - 1])
+          app.innerHTML =
+            '<header><b>SHABAB<br>NEWS<span>.</span></b>Design studio　 /　 About us</header><div class="gallery"><h1>One story, eight ways.</h1><p>Choose a direction and scroll through the full page. Option 08 combines 03, 04 and 07.</p><div class="grid">' +
+            names
+              .map(
+                (name, i) =>
+                  '<a class="card" href="#' +
+                  (i + 1) +
+                  '">' +
+                  scene(i + 1) +
+                  '<div class="cap"><div><span>0' +
+                  (i + 1) +
+                  "</span>" +
+                  name +
+                  "</div></div></a>",
+              )
+              .join("") +
+            "</div></div>";
+        else
+          app.innerHTML =
+            '<main class="' +
+            (n === 7 ? "zoom" : "standard") +
+            '">' +
+            stories
+              .map((_, i) =>
+                i === 6
+                  ? '<a style="display:block" href="/contact?topic=join#message">' +
+                    scene(n, i) +
+                    "</a>"
+                  : scene(n, i),
+              )
+              .join("") +
+            '</main><footer><b>SHABAB NEWS　 /　 Est. 2001</b><a href="/news">Read the news ↗</a><a href="/contact?topic=join#message">Join the team ↗</a></footer><div class="switch"><a href="#all">⊞ All</a><a href="#' +
+            (n === 1 ? 8 : n - 1) +
+            '" aria-label="Previous concept">←</a><b>0' +
+            n +
+            ' / 08</b><a href="#' +
+            ((n % 8) + 1) +
+            '" aria-label="Next concept">→</a></div>';
+        window.scrollTo(0, 0);
+        update();
+      }
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      function update() {
+        document.querySelectorAll("main .scene").forEach((el) => {
+          let r = el.getBoundingClientRect();
+          if (el.closest(".zoom") && !reduced.matches) {
+            const t =
+              scrollY / r.height -
+              Array.from(document.querySelectorAll("main .scene")).indexOf(el);
+            el.style.setProperty(
+              "--rise",
+              Math.min(1, Math.max(0, -t)) * r.height + "px",
+            );
+            el.style.setProperty(
+              "--reveal",
+              Math.min(1, Math.max(0, t + 1) ** 2),
+            );
+            el.style.setProperty("--s", Math.max(0, Math.min(1, t)));
+            return;
+          }
+          if (r.bottom >= 0 && r.top < innerHeight)
+            el.style.setProperty(
+              "--s",
+              reduced.matches ? 0 : Math.max(0, -r.top / r.height),
+            );
+        });
+      }
+      window.onhashchange = render;
+      window.onscroll = update;
+      window.onresize = update;
+      reduced.onchange = update;
+      window.onpointermove = (e) => {
+        if (!reduced.matches && e.pointerType === "mouse")
+          document
+            .querySelectorAll("main .scene")
+            .forEach((el) =>
+              el.style.setProperty("--x", e.clientX / innerWidth - 0.5),
+            );
+      };
+      render();
+    </script>
+  </body>
+</html>
