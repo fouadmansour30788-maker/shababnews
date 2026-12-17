@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import {Band,Invite,Strip,Scene} from '@/components/Folio';
 import Feature from '@/components/Feature';
 
 
@@ -40,7 +41,9 @@ function daysLeft(iso: string) {
 }
 
 export default function EventsPage() {
-  const first = new Date(events[0].date + 'T00:00:00');
+  const [spot,pick]=useState(0);
+ const focus=events[spot];
+ const first = new Date(events[0].date + 'T00:00:00');
   const [year, setYear] = useState(first.getFullYear());
   const [month, setMonth] = useState(first.getMonth());
   const [selected, setSelected] = useState<string | null>(null);
@@ -70,11 +73,11 @@ export default function EventsPage() {
 
   return (
     <>
-      <Feature page="events" />
+      <Feature page="events" /><Band label="Featured archive" title=""><div className="folioPair"><div><h2>{focus.title}</h2><p>{focus.date} · {focus.loc}</p><a className="go" href="#browse" onClick={()=>{const d=new Date(focus.date+'T12:00');setYear(d.getFullYear());setMonth(d.getMonth());setSelected(focus.date)}}>Show in calendar ↓</a></div><Scene n={3}/></div></Band>
 
       <section id="browse" className="section" style={{ paddingTop: 44 }}>
         <div className="container">
-          <div className="ev-layout">
+          <div className="rule">Calendar and events</div><h2 className="folioHeading">Find an event near you.</h2><div className="ev-layout">
             {/* Calendar */}
             <aside className="ev-cal">
               <div className="ev-cal-head">
@@ -156,7 +159,7 @@ export default function EventsPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section><Band label="Poster collection" title="Summer on campus."><Strip>{events.map((e,i)=><button className="poster" key={e.id} aria-pressed={spot===i} onClick={()=>{pick(i);document.getElementById('agenda')?.scrollIntoView()}}><small>SHABAB NEWS　/　0{i+1}</small><strong>{e.title}</strong><span style={{backgroundImage:'url('+e.img+')'}}/>{e.date} ↘</button>)}</Strip></Band><Band label="Event programme" title="On the agenda." id="agenda"><div className="folioPair"><div className="agendaPhoto" key={focus.id} style={{backgroundImage:'url('+focus.img+')'}}/><div><h3>{focus.title}</h3><p>{focus.desc}</p>{[focus.date,focus.time,focus.loc,focus.who].map(v=><div key={v} className="filmRow">{v}</div>)}</div></div></Band><Band label="Photo archive" title="Moments from past events."><div className="moments">{events.map((e,i)=><button key={e.id} aria-label={e.title} style={{backgroundImage:'url('+e.img+')'}} onClick={()=>{pick(i);document.getElementById('agenda')?.scrollIntoView()}}/>)}</div></Band><Invite title="Hosting a student event?" link="mailto:Info@shababnews.net?subject=Event%20submission" label="Submit your event"/>
     </>
   );
 }

@@ -1,9 +1,10 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import {Films,Band,Mail} from '@/components/Folio';
 import Feature from '@/components/Feature';
-import NewsTiltCard from '@/components/news/NewsTiltCard';
+
 import { universities } from '@/lib/universities';
 import { schools } from '@/lib/schools';
 
@@ -37,6 +38,7 @@ export default function NewsPage() {
   const [school, setSchool] = useState('0');
   const [cat, setCat] = useState('0');
 
+  useEffect(()=>{const c=new URLSearchParams(location.search).get('category');if(c&&categories.includes(c))setCat(c)},[]);
   const [query,search]=useState('');
   const [active,show]=useState<NewsItem|null>(null);
   const reader=useRef<HTMLDialogElement>(null);
@@ -67,7 +69,7 @@ export default function NewsPage() {
 
       <section id="browse" className="section" style={{ paddingTop: 44 }}>
         <div className="container">
-          {/* Filters */}
+          <div className="ticker"><b>Archive</b><div>{newsItems.map(n=><button key={n.id} onClick={()=>preview(n)}>{n.title}</button>)}</div></div><div className="tags">{['0',...categories].map(c=><button key={c} aria-pressed={cat===c} onClick={()=>{setUni('0');setSchool('0');setCat(c)}}>{c==='0'?'All stories':c}</button>)}</div>
           <div className="nw2-bar">
             <input type="search" className="nw2-sel" aria-label="Search headlines" placeholder="Search headlines" value={query} onChange={e=>search(e.target.value)}/>
             <span className="lbl">Browse</span>
@@ -111,7 +113,7 @@ export default function NewsPage() {
           {/* Grid */}
           <div className="nw2-grid" key={gridKey} style={{ perspective: 1300 }}>
             {rest.map((n, i) => (
-              <NewsTiltCard key={n.id} item={n} index={i} onOpen={()=>preview(n)} />
+              <button className="folioStory" key={n.id} onClick={()=>preview(n)}><span style={{backgroundImage:'url('+n.img+')'}}/><small>0{i+1}　{n.cat}</small><strong dir="auto">{n.title} ↗</strong></button>
             ))}
             {filtered.length === 0 && <p className="nw2-empty">No news found for this selection.</p>}
           </div>
@@ -127,7 +129,7 @@ export default function NewsPage() {
               <a href={active.uniId?'/universities':'/schools'}>Explore the directory ↗</a>
             </>}
           </dialog>
-      </section>
+      </section><Band label="Editor’s selection" title="Five campus stories."><div className="picks">{newsItems.slice(0,5).map((n,i)=><button key={n.id} onClick={()=>preview(n)}><b>0{i+1}</b>{n.title}</button>)}</div></Band><Films label="Video shorts"/><Mail/>
     </>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import {Explorer,Compare,Majors,Films} from '@/components/Folio';
 import Feature from '@/components/Feature';
 import { universities, uniTypes, type University } from '@/lib/universities';
 
@@ -42,7 +43,7 @@ export default function UniversitiesPage() {
 
   return (
     <>
-      <Feature page="universities" detail={`${universities.length} universities · ${totalMajors} major listings`} />
+      <Feature page="universities" detail={`${universities.length} universities · ${totalMajors} major listings`} /><Explorer uni/>
 
       <section id="browse" className="section" style={{ paddingTop: 44 }}>
         <div className="container">
@@ -50,7 +51,7 @@ export default function UniversitiesPage() {
           
 
           {/* Search + type filter */}
-          <div className="sc-toolbar">
+          <div className="rule">Directory</div><h2 className="folioHeading">Find your university.</h2><div className="sc-toolbar">
             <div className="sc-search">
               <i className="fas fa-search" />
               <input type="search" aria-label="Search universities" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by university, city or major…" />
@@ -76,7 +77,7 @@ export default function UniversitiesPage() {
             {filtered.length === 0 && <p className="sc-empty">No universities match your search.</p>}
           </div>
         </div>
-      </section>
+      </section><Majors choose={m=>{setType('All');setQ(m);document.getElementById('browse')?.scrollIntoView()}}/><Compare uni/><Films label="Campus films"/>
 
       <AnimatePresence>
         {active && <UniModal uni={active} onClose={() => setActive(null)} />}

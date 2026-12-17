@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import {Explorer,Compare,Life} from '@/components/Folio';
 import Feature from '@/components/Feature';
 import SchoolTiltCard from '@/components/schools/SchoolTiltCard';
 import { schools, schoolLanguages, type School } from '@/lib/schools';
@@ -50,12 +51,12 @@ export default function SchoolsPage() {
 
   return (
     <>
-      <Feature page="schools" detail={`${schools.length} schools · ${avgRating} average rating`} />
+      <Feature page="schools" detail={`${schools.length} schools · ${avgRating} average rating`} /><Explorer />
 
       <section id="browse" className="section" style={{ paddingTop: 44 }}>
         <div className="container">
           {/* Search + language filter */}
-          <div className="sc-toolbar">
+          <div className="rule">Directory</div><h2 className="folioHeading">A closer look at our schools.</h2><div className="sc-toolbar">
             <div className="sc-search">
               <i className="fas fa-search" />
               <input
@@ -97,7 +98,7 @@ export default function SchoolsPage() {
             {filtered.length === 0 && <p className="sc-empty">No schools match your search.</p>}
           </div>
         </div>
-      </section>
+      </section><Compare/><Life/>
 
       {/* Detail modal — single_school structure */}
       <AnimatePresence>

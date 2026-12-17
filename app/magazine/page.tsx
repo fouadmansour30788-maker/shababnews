@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import {Band,Invite} from '@/components/Folio';
 import Feature from '@/components/Feature';
 
 
@@ -23,50 +24,27 @@ const issues: Issue[] = [
   { month: 'December', year: 2018, theme: 'Winter Edition', pages: 40, desc: 'Life-awareness stories, student achievements and the interviews that empower a flourishing generation.' },
 ];
 
-const featured = issues[0];
+
 
 export default function MagazinePage() {
-  const [open, setOpen] = useState<Issue | null>(null);
+  const [index,pick]=useState(0);
+ const featured=issues[index];
+ const [open, setOpen] = useState<Issue | null>(null);
 
   return (
     <>
-      <Feature page="magazine" detail={`${issues.length} issues · 2019`} />
+      <Feature page="magazine" detail={`${issues.length} issues · 2018–19`} />
 
       <section id="browse" className="section" style={{ paddingTop: 44 }}>
         <div className="container">
-          {/* Featured latest issue */}
-          <motion.div
-            className="mag-feat"
-            initial={{ opacity: 0, y: 34 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="mag-feat-cover" onClick={() => setOpen(featured)}>
-              <Cover issue={featured} index={0} big />
-            </div>
-            <div className="mag-feat-body">
-              <span className="scf-eyebrow"><i className="fas fa-star" /> Featured issue</span>
-              <h2 className="mag-feat-title">{featured.month} {featured.year} — {featured.theme}</h2>
-              <p className="mag-feat-desc">{featured.desc}</p>
-              <div className="mag-feat-meta">
-                <span><i className="far fa-calendar-alt" /> {featured.month} {featured.year}</span>
-                <span><i className="far fa-file" /> {featured.pages} pages</span>
-                <span><i className="fas fa-language" /> Arabic · French · English</span>
-                <span><i className="fas fa-download" /> Free</span>
-              </div>
-              <button className="scf-btn" onClick={() => setOpen(featured)}>Preview issue</button>
-            </div>
-          </motion.div>
-
-          <div className="sc-grid-head"><h2>All issues</h2><span>{issues.length} in the archive</span></div>
+          <div className="rule">Issue preview</div><h2 className="folioHeading">The digital bookshelf.</h2><div className="spread" key={index}><div style={{backgroundImage:'linear-gradient(#00141514,#001415bb),url(/j'+[3,4,2,0,1][index]+'.webp)'}}>SHABAB<br/>NEWS</div><article><small>{featured.month} {featured.year}</small><h3>{featured.theme}</h3><p>{featured.desc}</p><button className="go" onClick={()=>setOpen(featured)}>Issue details ↗</button></article></div><div className="step"><button aria-label="Previous issue" onClick={()=>pick((index+4)%5)}>←</button> {index+1} / 5 <button aria-label="Next issue" onClick={()=>pick((index+1)%5)}>→</button></div><div className="sc-grid-head"><h2>Magazine archive</h2><span>{issues.length} in the archive</span></div>
 
           <div className="mag-grid">
             {issues.map((iss, i) => (
               <motion.button
                 key={`${iss.month}${iss.year}`}
                 className="mag-card"
-                onClick={() => setOpen(iss)}
+                onClick={() => {pick(i);setOpen(iss)}}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
@@ -81,7 +59,7 @@ export default function MagazinePage() {
             ))}
           </div>
         </div>
-      </section>
+      </section><Band label="From the newsroom" title="Featured stories."><div className="routes">{[['Education','Student invention wins recognition',1],['Community','A festival for families',2],['Sports','Basketball returns to Tripoli',8]].map(([cat,t,n])=><a key={cat} href={'/news?category='+cat+'#browse'}><div className="tilePic" style={{backgroundImage:'url(/news/n'+n+'.jpg)'}}/>{cat}<h3>{t} ↗</h3></a>)}</div></Band><Invite title="Discover campus stories." link="/news" label="All news"/>
 
       <AnimatePresence>
         {open && (

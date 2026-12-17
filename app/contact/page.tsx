@@ -1,3 +1,4 @@
+import {Band,Invite} from '@/components/Folio';
 import Feature from '@/components/Feature';
 import ContactForm from '@/components/ContactForm';
 
@@ -17,7 +18,7 @@ const faqs = [
 export default function ContactPage() {
   return (
     <>
-      <Feature page="contact" />
+      <Feature page="contact" /><Band label="01　Enquiries" title="Who would you like to reach?"><div className="routes">{[['Editorial team','article','Pitch a story'],['General enquiries','Info','Ask a question'],['Partnerships','firas','Discuss a partnership']].map(([t,e,s],i)=><a key={e} href={'mailto:'+e+'@shababnews.net?subject='+encodeURIComponent(s)}>0{i+1} ↗<h3>{t}</h3>{s}</a>)}</div></Band>
 
       <section id="browse" className="section" style={{ paddingTop: 40 }}>
         <div className="container">
@@ -62,7 +63,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <ContactForm />
+            <div><div className="rule">02　Write to us</div><ContactForm /></div>
           </div>
         </div>
       </section>
@@ -86,7 +87,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* FAQ */}
+      <Invite title="Your story belongs here." label="Submit a story" link="mailto:article@shababnews.net?subject=Student%20story"/>{/* FAQ */}
       <section className="section" style={{ background: 'var(--primary-alt)' }}>
         <div className="container">
           <div className="section-header" style={{ textAlign: 'left' }}>
@@ -102,7 +103,7 @@ export default function ContactPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section><Band label="Stay connected" title="Follow the newsroom."><div className="routes"><a href="https://www.instagram.com/shababnews/">Instagram ↗</a><a href="https://www.facebook.com/shababnewslb">Facebook ↗</a><a href="https://www.youtube.com/channel/UCrMNx1UrIb9fPvQarhq6hoA">YouTube ↗</a></div></Band>
     </>
   );
 }

@@ -1,0 +1,177 @@
+
+main:has(.issueHero){background:#fcf8ef;color:#162425}
+main .issueHero~section{background:#fcf8ef!important;color:#162425}
+main .issueHero~section.section{padding-block:clamp(35px,5vw,80px)!important}
+.folio{padding:clamp(30px,4vw,72px) 0;overflow:clip}
+.folioWrap{width:min(89%,1260px);margin:auto;perspective:1500px}
+.issueHero~section .rule{display:flex;align-items:center;gap:16px;color:#006c69;font:800 12px/1.4 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.09em;margin-bottom:26px}
+.rule:after{content:"";height:1px;flex:1;background:#23333055}
+.folio h2,.invite h2,.folioHeading{font:850 clamp(34px,4.7vw,74px)/.99 Montserrat,sans-serif;letter-spacing:-.071em;margin:0 0 32px;max-width:19ch;text-wrap:balance;color:inherit}
+.folio h3,.spread h3{font:800 clamp(23px,2.45vw,38px)/1.07 Montserrat,sans-serif;letter-spacing:-.05em;margin:14px 0}
+.folio p,.spread p{font-size:clamp(15px,1.2vw,19px);line-height:1.6;margin:14px 0 24px}
+.folioPair{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:5%;perspective:1300px}
+.folioPair>*{min-width:0}
+.folioPair video,.agendaPhoto,.exploreView,.tilePic{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;overflow:hidden;background:#153a37 center/cover}
+.folio .tilePic{margin-bottom:18px}
+.explorer{grid-template-columns:2fr 3fr}
+.exploreView iframe,.pan{width:100%;height:100%;border:0;background:center/auto 126%;transition:background-position .5s}
+.folio select,.folio input{display:block;width:100%;padding:14px 18px;border:1px solid #15322b44;border-radius:10px;background:white;color:#162425;margin-block:12px 22px;font-size:16px}
+.folio :is(button,a),.issueHero~section :is(.step button,.tags button,.folioStory,.go,.ticker button){cursor:pointer;color:inherit;text-decoration:none;background:transparent;border:0;font-family:inherit}
+.issueHero~section .go{display:inline-block;border-radius:6px;background:#007976;color:white;padding:15px 24px;font-size:14px;font-weight:750}
+.step{display:flex;align-items:center;justify-content:center;gap:18px;margin:20px auto;font-size:14px;font-weight:700}
+.issueHero~section .step button{width:46px;height:46px;font-size:22px;border:1px solid;border-radius:50%}
+.folio .filmRow{display:flex;align-items:center;text-align:left;gap:16px;font-weight:700;width:100%;padding:16px 0;border-bottom:1px solid #16362a36}
+.filmRow span{width:23%;aspect-ratio:1.6;background:center/cover;border-radius:6px}
+.filmRow b{margin-left:auto;color:#00857c}
+.folio .filmRow:is(:hover,[aria-pressed=true]){color:#007976;translate:5px}
+.scrollTable{overflow:auto}
+.scrollTable table{width:100%;min-width:770px;table-layout:fixed;border-collapse:collapse;background:#ffffff88}
+.scrollTable :is(td,th){padding:14px;border:1px solid #18332e21;text-align:left;font-size:14px;vertical-align:top;line-height:1.5;overflow-wrap:anywhere}
+.scrollTable th:first-child{background:#d7f1ed;width:16%;position:sticky;left:0}
+.scrollTable th div{aspect-ratio:2;background:center/cover;border-radius:7px}
+.scrollTable select{margin:8px 0 0;padding:10px;font-size:14px}
+.scrollTable a{font-weight:750;color:#006a68}
+.scenePic{position:relative;overflow:hidden;aspect-ratio:1.78;border-radius:12px;width:100%}
+.scenePic>div{position:absolute;inset:-1%;background:url(/folio.webp) 0 0/200% 200%}
+.shot1>div{background-position:100% 0}.shot2>div{background-position:0 100%}.shot3>div{background-position:100% 100%}
+.orbit{position:relative;isolation:isolate}
+.orbit .scenePic{aspect-ratio:1.36}
+.orbit:before{content:"";position:absolute;inset:14% 16%;border:1px solid white;border-radius:50%;z-index:1}
+.orbit button{position:absolute;z-index:2;translate:-50% -50%;width:26%;aspect-ratio:1.4;border-radius:60%;background:#ffffffed;backdrop-filter:blur(8px);box-shadow:0 12px 32px #002d3544;font-weight:750;font-size:clamp(10px,1.05vw,16px);padding:5px;overflow-wrap:anywhere}
+.orbit button:hover,.step button:hover,.tags button[aria-pressed=true]{color:white!important;background:#007976!important}
+.scraps,.evolution{position:relative;aspect-ratio:1.55;perspective:1100px}
+.scraps div,.evolution div,.evolution span{position:absolute;inset:5% 24% 5% 0;background:center/cover;border:8px solid white;box-shadow:0 15px 30px #061a1930;rotate:-5deg}
+.scraps div+div{inset:0 0 49% 64%;rotate:8deg}
+.scraps div:last-child{inset:49% 0 0 60%;rotate:-4deg}
+.evolution div{background-image:url(/newsprint.webp);inset:0 31% 0 8%}
+.evolution span{background:linear-gradient(#0002,#0008),url(/j3.webp) center/cover;inset:2% auto auto 53%;height:98%;aspect-ratio:.49;border:6px solid #152024;border-radius:12%;display:grid;place-content:center;color:white;font-size:clamp(15px,2vw,32px);font-weight:900;line-height:1;rotate:8deg}
+.years,.picks,.routes{display:grid;grid-template-columns:repeat(5,1fr);gap:2%;perspective:1200px}
+.years article{position:relative}
+.years article>div{aspect-ratio:1.15;background:center/cover;border:5px solid white;box-shadow:0 8px 20px #26230b26;rotate:-4deg;filter:sepia(.5)}
+.years article:nth-child(even)>div{rotate:4deg;filter:none}
+.years strong{display:block;border-top:3px solid #008b82;color:#007672;font-size:clamp(19px,2.2vw,34px);letter-spacing:-.05em;margin-top:28px;padding-top:17px}
+.years strong:before{content:"";display:block;width:14px;height:14px;background:#009789;border:3px solid ivory;border-radius:50%;margin:-26px 0 10px}
+.years h3{font-size:19px}.years p{font-size:14px}
+.routes{grid-template-columns:repeat(3,1fr)}
+.routes a{background:#fffaf1;border:1px solid #16242526;padding:clamp(16px,2.2vw,36px);box-shadow:0 18px 36px -22px #09252040;border-radius:12px;font-weight:700;transition:transform .4s}
+.routes a:hover{transform:translateY(-7px) rotateY(5deg);background:#d1f3ec}
+main .issueHero~section.invite{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#007976!important;color:white;overflow:hidden}
+.invite>div+div{padding:8%}
+.invite .scenePic{height:100%;border-radius:0;mask-image:linear-gradient(100deg,black 75%,transparent)}
+.invite h2{font-size:clamp(32px,4vw,65px)}
+.issueHero~section.invite .go{background:white;color:#005954}
+.folioStrip{display:flex;overflow:auto;gap:22px;padding:24px 8px 38px;scroll-snap-type:x mandatory;scrollbar-color:teal transparent;scrollbar-width:thin}
+.folioStrip .poster{display:flex;flex-direction:column;text-align:left;flex:none;width:min(78vw,305px);padding:20px;background:#00716f;color:#fff8df;scroll-snap-align:start;box-shadow:0 13px 22px #14272822;border-radius:8px;font-weight:750;transition:transform .35s}
+.poster strong{font-size:29px;letter-spacing:-.05em;line-height:1;text-transform:uppercase;margin:28px 0 16px}
+.poster span{aspect-ratio:1.65;width:100%;background:center/cover;mix-blend-mode:luminosity;margin:auto 0 16px}
+.poster:nth-child(2n){background:#f0e3cc;color:#902239}.poster:nth-child(3n){background:#18344b}.poster:nth-child(4n){background:#962450;color:white}.poster:nth-child(6n){color:white}
+.poster:hover,.poster[aria-pressed=true]{transform:perspective(900px) rotateY(-9deg) translateY(-10px)}
+.moments,.issue-news~section .nw2-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;grid-auto-rows:clamp(180px,17vw,280px)}
+.moments button,.nw2-grid .folioStory{position:relative;display:flex;flex-direction:column;align-items:start;justify-content:space-between;overflow:hidden;grid-column:span 2;text-align:left;border-radius:10px;padding:20px;background:center/cover;color:white;isolation:isolate}
+.moments button:first-child,.folioStory:first-child{grid-area:span 2/span 3}
+.moments button:nth-child(2),.moments button:nth-child(3),.folioStory:nth-child(2),.folioStory:nth-child(3){grid-column:span 3}
+.folioStory span,.folioStory:before{position:absolute;inset:0;background:center/cover;z-index:-2;transition:scale .7s}
+.folioStory:before{content:"";background:linear-gradient(#00121088,transparent 35%,#001210ef);z-index:-1}
+.folioStory:hover span{scale:1.1}
+.folioStory strong{font-size:clamp(17px,1.6vw,26px);letter-spacing:-.035em;line-height:1.1}
+.folioStory:first-child strong{font-size:clamp(23px,2.7vw,44px)}
+.picks button{text-align:left;font-weight:730;align-self:start;border-left:1px solid #143a3740;padding-left:14px}
+.picks b{display:block;font-size:38px;color:#008580}
+.ticker,.tags{display:flex;align-items:center;gap:8px;overflow:auto;margin-bottom:18px}
+.ticker b{background:#007976;color:white;padding:12px}
+.ticker div{display:flex;white-space:nowrap;gap:36px}
+.ticker button{font-weight:700}
+.issueHero~section .tags button{border:1px solid #11222355;padding:10px 16px;border-radius:32px;white-space:nowrap}
+.letter{position:relative;width:65%;aspect-ratio:1.7;margin:12% auto 4%;background:#057b77;rotate:-10deg;box-shadow:0 20px 30px #00191144}
+.letter b{display:grid;place-items:center;position:absolute;inset:-26% 7% 12%;background:white;font-size:clamp(18px,2vw,34px)}
+.letter:after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,50% 65%,100% 0,100% 100%,0 100%);background:linear-gradient(30deg,#00b6ab,#075954)}
+
+main .issueHero~section.impact-band{background:#083f3f!important;color:white}
+.issue-news~section .nw2-grid .folioStory{color:white;background:#092926}
+.issue-news~section .nw2-grid .folioStory span{z-index:0}
+.issue-news~section .nw2-grid .folioStory:before{z-index:1}
+.folioStory small,.folioStory strong{position:relative;z-index:2}
+.issueHero~section .nw2-empty{grid-column:1/-1}
+.spread{display:grid;grid-template-columns:1fr 1fr;max-width:1040px;margin:48px auto 24px;perspective:1600px;filter:drop-shadow(3px 12px 11px #221f1844)}
+.spread>div,.spread article{padding:10%;min-height:clamp(300px,34vw,520px);background:center/cover;border-radius:5% 7% 1% 1%;box-shadow:0 4px #e0ddd0,0 6px #bbb3a3,0 9px #eae4d6}
+.spread>div{color:white;font-size:clamp(34px,5vw,78px);font-weight:900;letter-spacing:-.07em;line-height:.9;display:flex;align-items:flex-end;box-shadow:inset -24px 0 25px #0004}
+.spread article{background:linear-gradient(95deg,#bdb6a7,#fffdf1 9%,white 68%,#f8f4e8);transform-origin:left;position:relative}
+.spread article:after{position:absolute;content:"";right:0;bottom:0;width:18%;aspect-ratio:1;background:linear-gradient(135deg,#fff0 49%,#a8a79f 50%,#fff 70%,#dedccf);filter:drop-shadow(-6px -6px 8px #0002)}
+.issue-magazine~section .mag-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3%;padding:0 2% 22px;border-bottom:13px solid #b1865c;box-shadow:0 22px 18px -18px #311b0c77;perspective:1200px}
+.issue-magazine~section .mag-card{min-width:0}
+.issue-magazine~section .mag-cover{width:100%}
+.issueHero.issue-universities,.issueHero.issue-schools,.issueHero.issue-news,.issueHero.issue-events{background:#fcf8ef;color:#122725;--tone:#007975}
+.issueHero.issue-universities .issueIntro a{background:#007976;color:white}
+.issueHero.issue-universities .issueLine{border-color:#112d2833}
+.issueHero .issueMain .scenePic{position:absolute;inset:0;height:100%;border-radius:inherit}
+.issueHero .issueMain .scenePic>div,.orbit .scenePic>div,.invite .scenePic>div{inset:auto;top:50%;left:50%;translate:-50% -50%;width:102%;height:auto;aspect-ratio:1.776;min-height:102%;min-width:102%}
+.issueHero .issueMain .scenePic>div{width:max(102%,min(63vw,970px))}
+.issueHero .issueMain video{position:relative;opacity:0;transition:opacity .6s}
+.issueHero .issueMain video.playing{opacity:1}
+.issue-events .issueMain{background:#00bdb1!important}
+.issue-events .issueMain:before{content:"SHABAB NEWS　 /　 LIVE";font-size:clamp(10px,1vw,15px);position:absolute;left:6%;top:12%;font-weight:800}
+.ticketFace{position:absolute;left:6%;top:30%;font-size:clamp(26px,4vw,64px);font-weight:900;line-height:.9;letter-spacing:-.06em;text-transform:uppercase}
+.issue-events .issueScene:before{content:"";position:absolute;inset:-28% -34% -20% -10%;background:url(/folio.webp) right bottom/200% 200%;clip-path:polygon(20% 0,100% 0,100% 100%,0 100%);opacity:.9}
+.issue-events .issueMain{background:linear-gradient(90deg,#16c9bb 0 73%,transparent 73%)!important}
+.issue-news .issueMain .scenePic{border-radius:12px}
+.issue-news .issueMain .issueByline{z-index:1}
+.issueHero~section .about-img img{object-fit:cover}
+@media(prefers-reduced-motion:no-preference){
+@keyframes turnLeaf{from{transform:rotateY(-118deg);filter:brightness(.7)}to{transform:rotateY(0);filter:brightness(1)}}
+.spread article{animation:turnLeaf .85s cubic-bezier(.15,.75,.2,1)}
+.exploreView,.agendaPhoto{animation:issueIn .55s ease-out}
+@supports(animation-timeline:view()){
+@keyframes driftUp{from{translate:0 9%;rotate:-3deg}to{translate:0 -9%;rotate:3deg}}
+@keyframes driftDown{from{translate:0 -9%}to{translate:0 9%}}
+@keyframes incline{from{transform:perspective(1100px) rotateX(18deg) translateY(58px);opacity:.25}to{transform:perspective(1100px) rotateX(0deg);opacity:1}}
+@keyframes magnify{from{scale:1.2}to{scale:1.02}}
+@keyframes unveil{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.folio .rule,.issueHero~section .rule{animation:unveil linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+.folio :is(.folioPair,.picks,.routes,.moments,.scrollTable,.years,.folioStrip),.issueHero~section :is(.spread,.mag-grid,.contact-form-glass,.nw2-grid,.ev-cal,.about-grid,.impact-grid,.sc-toolbar,details){animation:incline linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+.issueHero~section :is(.evolution span,.years article:nth-child(even)>div,.scraps div:last-child,.letter b,.about-float-card,.orbit button:nth-child(even),.mag-card:nth-child(odd) .mag-cover){animation:driftUp linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+.issueHero~section :is(.scraps div:first-child,.evolution div,.orbit button:nth-child(odd),.years article:nth-child(odd)>div){animation:driftDown linear both;animation-timeline:view()}
+.folio .orbit button{margin-left:-13%;margin-top:-9.3%}
+.issueHero~section :is(.scenePic>div,.folioStory span,.about-img img){animation:magnify linear both;animation-timeline:view()}
+}}
+@media(max-width:900px){
+.issueHero .issueMain .scenePic>div{width:max(102%,min(120vw,735px))}
+.folioPair,.routes,.years,.picks{grid-template-columns:1fr;gap:24px}
+.years article{display:grid;grid-template-columns:31% auto;gap:6px 18px;align-items:center}
+.years article>div{grid-row:1/4}
+.years strong,.years p,.years h3{margin:0}
+.years p{font-size:13px}
+.picks button{display:flex;align-items:center;gap:15px}
+.issue-magazine~section .mag-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+.moments,.issue-news~section .nw2-grid{grid-template-columns:1fr 1fr;grid-auto-rows:225px}
+.moments button,.nw2-grid .folioStory{grid-area:auto!important}
+.issue-events .issueScene:before{inset:-5% -15%}
+.issue-events .ticketFace{font-size:clamp(26px,7vw,46px)}
+}
+@media(max-width:620px){
+main .issueHero~section.invite{grid-template-columns:1fr}
+.invite .scenePic{mask-image:linear-gradient(black 70%,transparent)}
+.spread{margin:20px auto;grid-template-columns:31% 69%}
+.spread>div{font-size:16px;padding:6%}
+.spread article{padding:10% 8% 15% 13%}
+.spread p{font-size:13px}
+.spread .go{padding:10px!important;font-size:12px!important}
+.issue-news~section .nw2-grid{grid-template-columns:1fr}
+.issue-events .issueIntro{z-index:3}
+.folioStory:first-child strong{font-size:20px}
+.moments{grid-auto-rows:130px}
+}
+@media(prefers-reduced-motion:reduce){.issueHero~section *{animation:none!important;transition:none!important}}
+
+.scenePic{container-type:size}
+body .issueHero .issueMain .scenePic>div,body .orbit .scenePic>div,body .invite .scenePic>div{width:max(102cqw,181cqh);height:auto;min-height:0}
+body:has(.issueHero) .site-footer{background:#191c1d;color:#fff8ee}
+body:has(.issueHero) .site-footer .footer-brand-text{font:900 clamp(35px,4vw,76px)/.92 Montserrat,sans-serif;text-transform:uppercase;color:#fff8ee;letter-spacing:-.08em;overflow-wrap:anywhere}
+body:has(.issueHero) .site-footer :is(a,p,h4,.footer-bottom){color:#fcf8ef}
+body:has(.issueHero) .site-footer .footer-brand-text{font-size:0}
+body:has(.issueHero) .site-footer .footer-brand-text:before{content:"SHABAB\A NEWS";font-size:clamp(32px,3.5vw,62px);white-space:pre;letter-spacing:-.07em}
+body:has(.issueHero) .site-footer .footer-grid>div:has(.newsletter-form){display:none}
+body:has(.issueHero) .site-footer .footer-grid{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.issueHero .issueScene .issueArt .issueMain .scenePic{height:100%}
+.issue-events .issueLine,.issueHero .guidePlayback{z-index:2}
+.issueHero .issueScene{isolation:isolate}
+.issue-events .issueScene:before{z-index:-1}

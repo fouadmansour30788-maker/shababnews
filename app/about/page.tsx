@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {Invite,Band} from '@/components/Folio';
 import Feature from '@/components/Feature';
 import Counter from '@/components/ui/Counter';
 
@@ -21,17 +22,8 @@ export default function AboutPage() {
     <>
       <Feature page="about" />
 
-      {/* Manifesto statement */}
-      <section id="browse" className="section">
-        <div className="container">
-          <p className="story-lead">Why we exist</p>
-          <p className="story-statement">
-            Young people in Lebanon deserve a place to <span className="hl">tell their own stories.</span>
-          </p>
-        </div>
-      </section>
-
-      {/* Founder's story */}
+      <Band id="browse" label="01　Our journey" title="A student movement across generations."><div className="years">{milestones.map((m,i)=><article key={m.year}><div style={{backgroundImage:'url('+['/newsprint.webp','/j0.webp','/news/n3.jpg','/j3.webp','/j5.webp'][i]+')'}}/><strong>{m.year}</strong><h3>{m.title}</h3><p>{m.desc}</p></article>)}</div></Band>
+{/* Founder's story */}
       <section className="section" style={{ background: 'var(--primary-alt)', paddingTop: 56 }}>
         <div className="container">
           <div className="about-grid">
@@ -66,29 +58,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Journey */}
-      <section className="section">
-        <div className="container">
-          <div className="section-header" style={{ textAlign: 'left' }}><div className="section-tag">Our Journey</div><h2 className="section-title" style={teal}>Our journey, <span style={tealSpan}>one mission</span></h2></div>
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            {milestones.map((m, i) => (
-              <div className="issueMilestone" key={m.title} style={{ display: 'flex', gap: 22, paddingBottom: i < milestones.length - 1 ? 26 : 0 }}>
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 4 }}>
-                  <span style={{ width: 14, height: 14, borderRadius: '50%', background: 'var(--accent)', flexShrink: 0, boxShadow: '0 0 0 4px rgba(14,165,170,.15)' }} />
-                  {i < milestones.length - 1 && <span style={{ width: 2, flex: 1, background: 'var(--glass-border)', marginTop: 6 }} />}
-                </div>
-                <div className="card" style={{ flex: 1, padding: 20, marginBottom: 0 }}>
-                  <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--accent-dark)', textTransform: 'uppercase', letterSpacing: '.1em' }}>{m.year}</div>
-                  <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-1)', margin: '6px 0' }}>{m.title}</h3>
-                  <p style={{ fontSize: 13.5, color: 'var(--text-2)', lineHeight: 1.7 }}>{m.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Impact band */}
+      <Band label="03　Print to digital" title="From print to phone."><div className="folioPair"><div className="evolution"><div/><span>SHABAB<br/>NEWS</span></div><div><h3>Every student has a story.</h3><p>What started as a free magazine in North Lebanon now travels from campus to campus in students’ pockets.</p><a className="go" href="/magazine">Explore the archive ↗</a></div></div></Band>{/* Impact band */}
       <section className="impact-band" style={{ padding: '72px 0' }}>
         <div className="container">
           <p className="story-lead" style={{ color: '#5ff0f4' }}>Our impact, in numbers</p>
@@ -134,7 +104,7 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section><Invite title="Be part of the next chapter." link="/contact" label="Join the team"/>
     </>
   );
 }
