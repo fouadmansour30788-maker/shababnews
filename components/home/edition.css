@@ -1,4 +1,23 @@
-body:has(.snEdition) .navbar{inset:12px 2% auto;border:1px solid #fff9;border-radius:22px;background:#ffffffc9;backdrop-filter:blur(22px)}
+body:has(.snEdition) .navbar {
+  inset:12px 2% auto;
+  background:transparent;
+  box-shadow:none;
+  border:0;
+  pointer-events:none;
+}
+body:has(.snEdition) .navbar-inner {pointer-events:auto}
+body:has(.snEdition) .navbar::before {
+  content:"";
+  position:absolute;
+  inset:0 0 0 max(122px,calc(50% - 563px));
+  z-index:-1;
+  border:1px solid #fff9;
+  border-radius:22px;
+  background:#ffffffc9;
+  backdrop-filter:blur(22px);
+  box-shadow:0 2px 18px rgba(13,22,40,.08);
+}
+body:has(.snEdition) .navbar-logo {background:transparent}
 .snEdition~.section{position:relative;scroll-margin-top:82px;background:linear-gradient(120deg,#fffcf5,#fff)}
 .snEdition~.section:nth-of-type(odd){background:linear-gradient(130deg,#e4f6f4,#fff)}
 .snEdition~.section .section-title{letter-spacing:-.055em;color:#08696c!important}
