@@ -27,7 +27,7 @@ const pages = {
     "connect",
     "Get in touch with the Shabab News team. Ask a question, pitch an idea, collaborate, or share a story from your school or community in Lebanon.",
     "Reach out",
-    "/paper/1.webp",
+    "/edition/7.webp",
   ],
   universities: [
     "04 | Universities",
@@ -35,7 +35,7 @@ const pages = {
     "Your future starts here",
     "The Lebanese student guide to universities, majors, scholarships and campus life across North Lebanon.",
     "Explore universities",
-    "/paper/2.webp",
+    "/paper/6.webp",
   ],
   magazine: [
     "01 | Shabab News",
@@ -114,7 +114,7 @@ export default function Feature({
     function move(e: PointerEvent) {
       if (!media.matches || e.pointerType !== "mouse") return;
       const next = (e.target as Element).closest<HTMLElement>(
-        ".uniCards button,.reasons button,.mag-card,.folioStory,.poster,.riseLine article,.frames button,.routes a,.ev-thumb,.miniViews button",
+        ".mag-card,.poster,.riseLine article",
       );
       if (next !== card) reset();
       if (!next) return;
@@ -227,11 +227,6 @@ export default function Feature({
                   </div>
                 </div>
               )}
-              {page === "contact" && (
-                <svg viewBox="0 0 500 200" aria-hidden>
-                  <path d="M0 180 Q65 102 190 130 C335 158 325 4 285 30 S308 141 390 7" />
-                </svg>
-              )}
               {page === "events" && (
                 <a className="editionTicket" href="#browse">
                   <small>SHABAB NEWS</small>
@@ -248,29 +243,29 @@ export default function Feature({
         </div>
         {!play && (
           <div className="floatingProp" aria-hidden>
-            {page === "contact" ? (
-              <div className="fold">
-                <span />
-                <span />
-                <span />
+            {page === "about" && (
+              <div className="instant">
+                <img src="/edition/0.webp" alt="" />
               </div>
-            ) : page === "events" || page === "magazine" ? null : page ===
-              "news" ? (
+            )}
+            {page === "schools" && (
+              <>
+                <div className="pencilMark" />
+                <div className="schoolPencil">
+                  <span>SHABAB NEWS　✦　HB</span>
+                </div>
+              </>
+            )}
+            {page === "universities" && (
+              <div className="capRig">
+                <div className="capBase" />
+                <div className="capTop" />
+                <div className="goldCord" />
+              </div>
+            )}
+            {page === "news" && (
               <div className="viewfinder">
                 <span>● REC</span>
-              </div>
-            ) : (
-              <div className="instant">
-                <img
-                  src={
-                    page === "about"
-                      ? "/edition/0.webp"
-                      : page === "schools"
-                        ? "/paper/7.webp"
-                        : "/edition/3.webp"
-                  }
-                  alt=""
-                />
               </div>
             )}
           </div>

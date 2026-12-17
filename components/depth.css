@@ -88,11 +88,6 @@
 .issue-about .instant {
   filter: sepia(0.55) grayscale(0.45);
 }
-.issue-schools .instant,
-.issue-universities .instant {
-  right: 34%;
-  transform: rotate(-8deg);
-}
 .viewfinder {
   position: absolute;
   inset: 23% 5% 11% 57%;
@@ -130,30 +125,6 @@
 .viewfinder span:first-letter {
   color: #ff6255;
 }
-.fold {
-  position: absolute;
-  left: 42%;
-  top: 72%;
-  width: 8vw;
-  aspect-ratio: 1.4;
-  transform-style: preserve-3d;
-  transform: rotate(-15deg);
-}
-.fold span {
-  position: absolute;
-  inset: 0;
-  background: #00afa7;
-  clip-path: polygon(0 25%, 100% 0, 28% 55%);
-}
-.fold span:nth-child(2) {
-  background: #005754;
-  clip-path: polygon(28% 55%, 100% 0, 33% 94%);
-}
-.fold span:nth-child(3) {
-  background: #1bc8c0;
-  clip-path: polygon(32% 60%, 100% 0, 73% 100%);
-  transform: translateZ(3px);
-}
 @media (max-width: 760px) {
   .bookObject {
     inset: 6% auto auto 16%;
@@ -172,12 +143,6 @@
   .viewfinder {
     inset: auto 7% 4% 7%;
     height: 72vw;
-  }
-  .fold {
-    left: 17%;
-    top: auto;
-    bottom: 16%;
-    width: 16vw;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -245,19 +210,6 @@
       rotate: 23deg;
       opacity: 0;
       scale: 1.28;
-    }
-  }
-  .fold {
-    animation: flyIn 1.7s cubic-bezier(0.22, 0.74, 0.26, 1) both;
-    translate: calc(var(--depth) * 16vw) calc(var(--depth) * -12vh);
-    rotate: calc(var(--depth) * -18deg);
-  }
-  @keyframes flyIn {
-    from {
-      transform: translate(-36vw, 16vh) rotate(-40deg) rotateX(65deg);
-    }
-    55% {
-      transform: translate(-12vw, -2vh) rotate(14deg) rotateX(-24deg);
     }
   }
   .viewfinder {
@@ -511,5 +463,259 @@
   }
   .readEdge {
     display: none;
+  }
+}
+.flightCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+}
+main .paperHero.issue-contact .paperArt {
+  mask-image:
+    linear-gradient(162deg, transparent 0 43%, #000 64% 90%, transparent 100%),
+    linear-gradient(90deg, transparent, black 23%);
+  mask-composite: intersect;
+}
+main .paperHero.issue-contact .paperArt > img {
+  object-fit: cover;
+  object-position: center bottom;
+}
+main .paperHero.issue-contact ~ section {
+  padding-inline: 9%;
+  padding-block: clamp(70px, 7vw, 130px);
+}
+main .paperHero.issue-contact ~ section .reasons button {
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+.issue-contact ~ section .reasons button[aria-pressed="true"] {
+  background: #e1f4ed;
+}
+.issue-contact ~ section .reasons button span {
+  transition: translate 0.3s;
+}
+.issue-contact ~ section .reasons button:hover span {
+  translate: 8px 0;
+}
+.issue-contact ~ section .mailPanel {
+  isolation: isolate;
+}
+.schoolPencil {
+  position: absolute;
+  left: 49%;
+  bottom: 10%;
+  height: clamp(20px, 2.35vw, 44px);
+  width: 33%;
+  border-radius: 2px 12px 12px 2px;
+  transform-origin: left center;
+  transform: rotate(-32deg);
+  background: linear-gradient(
+    #004d53 0 13%,
+    #0ab5af 14% 33%,
+    #007e81 34% 72%,
+    #034040 73%
+  );
+  filter: drop-shadow(5px 12px 8px #17100966);
+  color: #ffedac;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 clamp(8px, 0.8vw, 15px) Arial;
+  letter-spacing: 0.16em;
+}
+.schoolPencil:before {
+  content: "";
+  position: absolute;
+  right: 99.8%;
+  width: 12%;
+  height: 100%;
+  background:
+    linear-gradient(90deg, #232427 26%, transparent 27%),
+    linear-gradient(#f6dbb6, #e8ad69 56%, #965c31);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+.schoolPencil:after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 15%;
+  height: 103%;
+  border-radius: 0 8px 8px 0;
+  background:
+    linear-gradient(#fff6, transparent 40%, #0004),
+    linear-gradient(90deg, #bea472, #faf3bd 18%, #b49658 45%, #eb8f81 46%);
+}
+.pencilMark {
+  position: absolute;
+  bottom: 8%;
+  left: 38%;
+  width: 33%;
+  height: 8%;
+  border-bottom: 5px solid #008782;
+  border-radius: 50%;
+  transform: rotate(-6deg);
+  clip-path: inset(0 79% 0 0);
+}
+.capRig {
+  position: absolute;
+  top: 22%;
+  right: 6%;
+  width: 32%;
+  aspect-ratio: 1.7;
+  transform: rotate(10deg);
+  filter: drop-shadow(6px 23px 15px #0005);
+}
+.capTop {
+  position: absolute;
+  inset: 0 0 17%;
+  background: linear-gradient(160deg, #545963, #161a24 55%, #080b12);
+  clip-path: polygon(0 49%, 52% 0, 100% 46%, 100% 50%, 49% 100%, 0 53%);
+}
+.capBase {
+  position: absolute;
+  inset: 37% 21% 0 21%;
+  border-radius: 24% 24% 50% 50%;
+  background: linear-gradient(
+    100deg,
+    #090a0e,
+    #323540 13%,
+    #13161b 52%,
+    #030409 91%,
+    #292836
+  );
+  box-shadow: inset 0 -9px 6px #030408;
+}
+.capTop:after {
+  content: "";
+  position: absolute;
+  width: 43%;
+  height: 2%;
+  background: #e2b052;
+  left: 50%;
+  top: 46%;
+  transform-origin: left;
+  transform: rotate(9deg);
+  box-shadow: 0 2px #75450a;
+}
+.goldCord {
+  position: absolute;
+  top: 49%;
+  left: 88%;
+  width: 1.1%;
+  height: 52%;
+  background: linear-gradient(90deg, #a66d16, #ffe7a2, #b78520);
+  transform-origin: top;
+}
+.goldCord:after {
+  content: "";
+  position: absolute;
+  inset: 80% -340% -55%;
+  background: repeating-linear-gradient(85deg, #c58a21 0 2px, #ffdd78 3px 4px);
+  clip-path: polygon(37% 0, 63% 0, 100% 98%, 0 100%);
+}
+@media (max-width: 760px) {
+  .capRig {
+    top: auto;
+    bottom: 48vw;
+    right: 7%;
+    width: 59%;
+  }
+  .schoolPencil {
+    left: 33%;
+    width: 58%;
+    bottom: 9%;
+  }
+  .pencilMark {
+    left: 12%;
+    bottom: 8%;
+    width: 65%;
+  }
+  main .paperHero.issue-contact ~ section {
+    padding-inline: 8%;
+    padding-block: 55px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .issue-schools .schoolPencil {
+    translate: calc(var(--depth) * 25vw) calc(var(--depth) * -5vh);
+    rotate: calc(var(--my) * 6deg + var(--depth) * 12deg);
+    animation: writeIn 1.2s ease-out both;
+  }
+  .issue-schools .pencilMark {
+    clip-path: inset(0 calc(79% - var(--depth) * 78%) 0 0);
+  }
+  @keyframes writeIn {
+    from {
+      translate: 20vw -13vh;
+      rotate: 23deg;
+      opacity: 0;
+    }
+  }
+  .capRig {
+    translate: calc(var(--mx) * 1vw) calc(var(--depth) * -13vh);
+    rotate: calc(var(--depth) * -26deg + var(--mx) * 5deg);
+    animation: capToss 1.7s ease-out both;
+  }
+  @keyframes capToss {
+    from {
+      transform: translateY(95%) rotate(-43deg) scale(0.65);
+      opacity: 0;
+    }
+    55% {
+      transform: translateY(-9%) rotate(14deg) scale(1.06);
+    }
+  }
+  .goldCord {
+    rotate: calc(var(--mx) * -19deg + var(--depth) * 28deg);
+    animation: swingCord 3.5s ease-out both;
+  }
+  @keyframes swingCord {
+    0%,
+    48% {
+      transform: rotate(-36deg);
+    }
+    65% {
+      transform: rotate(25deg);
+    }
+    80% {
+      transform: rotate(-12deg);
+    }
+    94% {
+      transform: rotate(5deg);
+    }
+  }
+  .issue-news .viewfinder:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      transparent 47%,
+      #1de7d444 49%,
+      #8bfff9 50%,
+      transparent 50.5%
+    );
+    animation: scanNews 2.1s both;
+  }
+  @keyframes scanNews {
+    0% {
+      translate: 0 -50%;
+      opacity: 0;
+    }
+    35% {
+      opacity: 1;
+    }
+    100% {
+      translate: 0 50%;
+      opacity: 0;
+    }
+  }
+  .issue-events .editionTicket:after {
+    transform-origin: left center;
+    transform: perspective(310px)
+      rotateY(calc(-12deg + var(--mx) * 36deg + var(--depth) * 90deg));
   }
 }

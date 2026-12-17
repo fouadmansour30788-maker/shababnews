@@ -1,3 +1,4 @@
+import PaperFlight from "@/components/PaperFlight";
 import Feature from "@/components/Feature";
 import ContactForm from "@/components/ContactForm";
 
@@ -33,6 +34,7 @@ export default function ContactPage() {
   return (
     <>
       <Feature page="contact" />
+      <PaperFlight />
       <ContactForm map={MAP} />
       <section className="sheet paperFAQ">
         <small>07.4　|　FAQ</small>
