@@ -113,3 +113,45 @@ body:has(.issueReader[open]){overflow:hidden}
 .issue-contact .issueMain{inset:8% 3%}
 }
 @media(prefers-reduced-motion:reduce){.issueArt{transform:none;transition:none}.issueHero~section *{animation:none!important;transition:none!important}}
+
+.issueHero{--travel:0}
+.issueStage{position:relative}
+.issueScene{pointer-events:none}
+.issueArt{transform:translateY(var(--shift,0px)) rotateY(calc(var(--lean,0deg) + var(--travel)*-16deg)) rotateX(calc(var(--travel)*8deg));transition:transform .16s ease-out}
+.issue-magazine .issueMain,.issue-about .issueMain{transform-style:preserve-3d}
+.issue-magazine .issueMain{background-image:url(/j2.webp)!important;box-shadow:3px 4px #fff,5px 6px #bbb,7px 8px #fff,10px 30px 60px #14242455;translate:calc(var(--travel)*25%)}
+.issueCover{background-size:cover;background-position:71%;transform-origin:left;transform:rotateY(calc(var(--travel)*-158deg));box-shadow:inset 5px 0 12px #0003}
+.issueCover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff0,#fff9),url(/newsprint.webp) center/cover;transform:rotateY(180deg) translateZ(1px);backface-visibility:hidden}
+.issueBack{opacity:calc(1 - var(--travel))}
+.issue-events .issueMain{mask:none;background-size:73% 100%;background-color:transparent;box-shadow:none;filter:drop-shadow(0 20px 16px #441d132e)}
+.issueTicket{transform-origin:left bottom;transform:translate( calc(var(--travel)*55%),calc(var(--travel)*23%)) rotate(calc(var(--travel)*22deg));border-radius:0 12px 12px 0}
+.gatePair{position:absolute;inset:28% 0 0;display:flex;perspective:850px}
+.gatePair i{width:50%;background:linear-gradient(transparent 12%,#203737 12% 14%,transparent 14% 87%,#203737 87% 89%,transparent 89%),repeating-linear-gradient(90deg,#16282a 0,#446064 4px,transparent 5px 23px);border:5px solid #1c3031;border-radius:0 50% 0 0;transform-origin:left;transform:rotateY(calc(-88deg * var(--travel)))}
+.gatePair i+i{transform-origin:right;border-radius:50% 0 0;transform:rotateY(calc(88deg * var(--travel)))}
+.issueMain video{scale:calc(1 + var(--travel)*.45)}
+.depthPhoto{position:absolute;width:39%;height:44%;background:center/cover;border:6px solid ivory;box-shadow:0 20px 24px #10283344}
+.photo0{top:-4%;left:1%;transform:translate3d(calc(-28% * var(--travel)),calc(-40% * var(--travel)),-50px) rotate(-17deg)}
+.photo1{bottom:-4%;right:1%;transform:translate3d(calc(30% * var(--travel)),calc(40% * var(--travel)),85px) rotate(12deg)}
+.issuePortrait{translate:calc(var(--travel)*19%) calc(var(--travel)*-15%);rotate:calc(-18deg * var(--travel))}
+.paperFlight,.capFlight{position:absolute;z-index:3;width:40%;aspect-ratio:1.6;filter:drop-shadow(6px 20px 12px #001b2755);right:7%;top:5%;transform:translate3d(0,calc(-140% * var(--travel)),90px) rotate(calc(-15deg + var(--travel)*44deg))}
+.capFlight i,.capFlight b,.capFlight span,.paperFlight i{position:absolute;inset:0}
+.capFlight i{inset:33% 23% 9%;background:linear-gradient(90deg,#101721,#344356,#08151c);border-radius:0 0 50% 50%}
+.capFlight b{background:linear-gradient(145deg,#506072,#091220);clip-path:polygon(0 32%,50% 0,100% 32%,50% 66%)}
+.capFlight span{inset:33% 8% 0 50%;border:4px solid #edae37;border-width:4px 4px 0 0;transform:skewY(12deg);border-radius:0 22px 0 0}
+.paperFlight{left:0;top:60%;transform:translate3d(calc(163% * var(--travel)),calc(-210% * var(--travel)),80px) rotate(calc(-12deg + var(--travel)*25deg))}
+.paperFlight i{background:#fff;clip-path:polygon(0 18%,100% 0,38% 55%)}
+.paperFlight i+i{background:#719c99;clip-path:polygon(38% 55%,100% 0,32% 100%)}
+.paperFlight i:last-child{background:linear-gradient(45deg,#d1eeeb,#fff);clip-path:polygon(44% 62%,100% 0,80% 99%)}
+@media(prefers-reduced-motion:no-preference){
+.issueHero{overflow:clip;padding:0;min-height:165svh}
+.issueStage{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:116px 0 30px}
+.issueInner,.issueLine{margin-block:0}
+.issueLine{margin-top:54px}
+.issueIntro h1{animation:inkRise .85s cubic-bezier(.2,.7,.3,1) both;translate:0 calc(-24px * var(--travel))}
+@keyframes inkRise{from{opacity:0;transform:translateY(36px) rotateX(30deg)}}
+@supports(animation-timeline:view()){
+.issueHero~section :is(h2,.ev-card,.sc-card,.mag-feat,.nw2-featured){animation:inkRise linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+}
+}
+@media(max-width:850px),(max-height:690px){.issueHero{min-height:auto}.issueStage{position:relative}.issueScene{perspective:1500px}}
+@media(prefers-reduced-motion:reduce){.gatePair{display:none}.issueArt{transform:none}}
