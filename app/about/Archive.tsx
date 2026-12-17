@@ -48,7 +48,7 @@ const chapters = [
     "Our impact　/　The team",
     "50K+",
     "readers.",
-    "Our team of 20+ has published over 500 articles. In more than two decades, Shabab News has connected with over 200 institutions.",
+    "20+ team members. Over 500 articles. More than 200 institutions connected through 24+ years of student reporting.",
     "/edition/4.webp",
     "/edition/0.webp",
   ],

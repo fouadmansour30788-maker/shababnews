@@ -189,3 +189,8 @@
     bottom: 1.4svh;
   }
 }
+@media (max-width: 760px) and (max-height: 820px) {
+  .zoomChapter { padding-block: 92px 65px; gap: 3svh; }
+  .zoomLens { width: min(64vw, 29svh); }
+  .zoomCopy :is(h1,h2) { margin: 10px 0; }
+}
