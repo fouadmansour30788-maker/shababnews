@@ -1,3 +1,4 @@
+import Portal from '@/components/home/Portal';
 import Link from 'next/link';
 import Edition from '@/components/home/Edition';
 import NewsAccordion from '@/components/home/NewsAccordion';
@@ -18,6 +19,7 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
+      <Portal />
       <Edition />
 
       {/* ABOUT */}
@@ -88,7 +90,7 @@ export default function Home() {
       <section data-folio="03   WATCH" id="videos" className="section">
         <div className="container">
           <div className="section-header" style={{ textAlign: 'left' }}>
-            <div className="section-tag">Video Gallery</div>
+            <div className="section-tag">Video Portal</div>
             <h2 className="section-title" style={{ color: '#15b3b8' }}>
               Watch &amp; <span style={{ background: 'none', WebkitTextFillColor: '#15b3b8', color: '#15b3b8' }}>Discover</span>
             </h2>
