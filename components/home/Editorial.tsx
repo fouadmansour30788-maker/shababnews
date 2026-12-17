@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import {useState,useRef,useEffect} from 'react';
 import Link from 'next/link';
 import './editorial.css';
 
@@ -27,6 +27,32 @@ export default function Editorial(){
   const [playing, play]=useState(false);
   const [draft, setDraft]=useState(false);
   const article=items[story];
+  const lastWheel=useRef(0);
+  const stage=useRef<HTMLDivElement>(null);
+  const dialog=useRef<HTMLDialogElement>(null);
+  const touch=useRef<[number,number]|null>(null);
+  function next(delta:number){
+    selectStory(i=>(i+delta+items.length)%items.length);
+  }
+  useEffect(()=>{
+    const node=stage.current!;
+
+    function wheel(e:WheelEvent){
+      if(e.ctrlKey || e.metaKey || matchMedia('(pointer:coarse)').matches)return;
+      const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY);
+      const box=node.getBoundingClientRect();
+      if(!horizontal && (box.top<0 || box.bottom>innerHeight))return;
+      const delta=horizontal?e.deltaX:e.deltaY;
+      if(!delta || (!horizontal && ((delta<0 && story===0)||(delta>0 && story===items.length-1))))return;
+      e.preventDefault();
+      if(e.timeStamp-lastWheel.current<560 && lastWheel.current)return;
+      if(e.deltaMode===0 && Math.abs(delta)<6)return;
+      lastWheel.current=e.timeStamp;
+      selectStory((story+Math.sign(delta)+items.length)%items.length);
+    }
+    node.addEventListener('wheel',wheel,{passive:false});
+    return ()=>node.removeEventListener('wheel',wheel);
+  },[story]);
   const video=videos[film];
 
   return <div className="snDesk">
@@ -51,25 +77,63 @@ export default function Editorial(){
         <div className="deskNumbers">{[['25','Years in print and online'],['500+','Published articles'],['50K+','Monthly readers'],['200+','Institutions']].map(([value,name])=><div key={name}><b>{value}</b>{name}</div>)}</div>
       </div>
     </section>
-    <section id="latest-news">
+    <section id="latest-news" aria-label="Campus stories" aria-roledescription="carousel">
       <div className="deskWrap">
-        <div className="deskRule">02　From the archive <span>May 2025</span></div>
-        <div className="deskHeading"><h2>Campus stories<span>.</span></h2><Link href="/news">All news ↗</Link></div>
-        <div className="deskNews">
-          <article key={story} aria-live="polite">
-            <div className="deskPhoto" role="img" aria-label={article.h} style={{backgroundImage:'url('+article.src+')'}}/>
-            <small>{article.cat}　 /　 {article.d}</small>
-            <h3 dir="auto">{article.h}</h3><p>{article.ex}</p>
-            <div className="deskControls">
-              <button aria-label="Previous story" onClick={()=>selectStory((story+items.length-1)%items.length)}>←</button>
-              <span>0{story+1} / 0{items.length}</span>
-              <button aria-label="Next story" onClick={()=>selectStory((story+1)%items.length)}>→</button>
-            </div>
-          </article>
-          <div className="storyIndex">{items.map((item,i)=><button key={item.src} aria-pressed={story===i} onClick={()=>selectStory(i)}>
-            <span>0{i+1}</span><div><small>{item.cat}</small>{item.h}</div>
-          </button>)}</div>
+        <div className="campusHead"><h2>Campus stories<span>.</span></h2><Link href="/news">All news ↗</Link></div>
+        <div className="campusStage" ref={stage} tabIndex={0} aria-label="Browse stories with the left and right arrows"
+          onKeyDown={e=>{
+            if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+              e.preventDefault();next(e.key==='ArrowLeft'?-1:1);
+            }
+          }}
+          onTouchStart={e=>{touch.current=[e.touches[0].clientX,e.touches[0].clientY]}}
+          onTouchCancel={()=>{touch.current=null}}
+          onTouchEnd={e=>{
+            if(!touch.current)return;
+            const dx=e.changedTouches[0].clientX-touch.current[0],dy=e.changedTouches[0].clientY-touch.current[1];
+            touch.current=null;
+            if(Math.abs(dx)>42 && Math.abs(dx)>Math.abs(dy)*1.4)next(dx<0?1:-1);
+          }}
+          onPointerMove={e=>{
+            if(e.pointerType!=='mouse')return;
+            const r=e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.setProperty('--cx',String((e.clientX-r.left)/r.width-.5));
+            e.currentTarget.style.setProperty('--cy',String((e.clientY-r.top)/r.height-.5));
+          }}
+          onPointerLeave={e=>{e.currentTarget.style.removeProperty('--cx');e.currentTarget.style.removeProperty('--cy')}}>
+          {items.map((item,i)=>{
+            const pos=(i-story+9)%6-3;
+            return <button className="campusSlide" data-pos={pos} key={item.src} tabIndex={-1}
+              aria-hidden={Math.abs(pos)>1} aria-label={(pos?'Select ':'Open ')+item.h}
+              onClick={()=>pos?selectStory(i):dialog.current?.showModal()}>
+              <span className="campusMount">
+                <span className="campusImage" style={{backgroundImage:'url('+item.src+')'}}/>
+                <span className="campusLabel">0{i+1}　/　{item.cat}</span>
+                <span className="campusExpand">↗</span>
+              </span>
+            </button>
+          })}
         </div>
+        <div className="campusFoot">
+          <div className="campusStepper">
+            <button onClick={()=>next(-1)} aria-label="Previous story">←</button>
+            <span>0{story+1} / 0{items.length}</span>
+            <button onClick={()=>next(1)} aria-label="Next story">→</button>
+          </div>
+          <div aria-live="polite" aria-atomic="true" className="campusCaption">
+            <div key={story}><small>{article.cat}　·　{article.d}</small>
+            <h3>{article.h}</h3><p>{article.ex}</p></div>
+          </div>
+          <button className="campusOpen" onClick={()=>dialog.current?.showModal()}>View story ↗</button>
+        </div>
+        <dialog ref={dialog} className="campusDialog" aria-label={article.h}>
+          <button onClick={()=>dialog.current?.close()} aria-label="Close story">×</button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={article.src} alt={article.h}/>
+          <small>{article.cat}　/　{article.d}</small>
+          <h3>{article.h}</h3><p>{article.ex}</p>
+          <Link href="/news">Browse all news ↗</Link>
+        </dialog>
       </div>
     </section>
     <section id="videos">
