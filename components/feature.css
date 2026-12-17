@@ -71,7 +71,7 @@ body:has(.issueHero) .navbar .navbar-links a:is(:hover, .active) {
 }
 .issueHero em {
   font:
-    italic 1.08em/0.95 Georgia,
+    normal 1.08em/0.95 Georgia,
     serif;
   letter-spacing: -0.05em;
 }
@@ -80,7 +80,7 @@ body:has(.issueHero) .navbar .navbar-links a:is(:hover, .active) {
 }
 .issueHero p {
   font:
-    italic clamp(18px, 1.65vw, 32px)/1.35 Georgia,
+    normal clamp(18px, 1.65vw, 32px)/1.35 Georgia,
     serif;
   color: white;
   max-width: 38ch;
@@ -457,4 +457,9 @@ body:has(.issueHero) footer.site-footer {
   .issueHero.issue-events {
     padding-top: 180px;
   }
+}
+
+/* Keep shared card, profile and quotation styles upright on editorial routes. */
+body:has(.issueHero) :is(.sc-motto, .sc-msub, .pull-quote p, em, i) {
+  font-style: normal;
 }
