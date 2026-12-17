@@ -32,8 +32,11 @@ export default function Nav() {
       <nav className={`navbar${scrolled ? ' scrolled' : ''}`}>
         <div className="navbar-inner">
           <Link href="/" className="navbar-logo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.jpg" alt="Shababnews" />
+            <span role="img" aria-label="Shababnews" style={{
+              width: 89, height: 46, display: 'block', backgroundColor: '#18b5ba',
+              WebkitMask: 'url(/logo12.png) center / 65px auto no-repeat',
+              mask: 'url(/logo12.png) center / 65px auto no-repeat',
+            }} />
           </Link>
 
           <ul className="navbar-links">
