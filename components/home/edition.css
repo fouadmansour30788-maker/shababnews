@@ -1,16 +1,5 @@
 body:has(.snEdition) .navbar {
   inset:12px 2% auto;
-  background:transparent;
-  box-shadow:none;
-  border:0;
-  pointer-events:none;
-}
-body:has(.snEdition) .navbar-inner {pointer-events:auto}
-body:has(.snEdition) .navbar::before {
-  content:"";
-  position:absolute;
-  inset:0 0 0 max(122px,calc(50% - 563px));
-  z-index:-1;
   border:1px solid #fff9;
   border-radius:22px;
   background:#ffffffc9;
