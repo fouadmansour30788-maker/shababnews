@@ -12,19 +12,10 @@ const items = [
   { src: '/news/n5.jpg', cat: 'People', h: 'Congratulations to our dear colleague on this outstanding achievement', ex: 'A milestone moment celebrated by the whole Shababnews family.', d: 'May 28, 2025' },
   { src: '/news/n6.jpg', cat: 'Education', h: "Le début du trimestre d'été — inscriptions ouvertes dans toutes les universités", ex: 'Summer term registration is now open across North Lebanon universities.', d: 'May 26, 2025' },
 ];
-const videos = [
-  { id: 'cCXHL5eDLto', cat: 'AUB', title: 'AUB — Virtual Campus Tour' },
-  { id: 'p6aolj7Z-dM', cat: 'LAU', title: 'LAU School of Engineering' },
-  { id: 'YM5bVRky_J0', cat: 'NDU', title: 'NDU Robotics Competition' },
-  { id: 'MSBIk6lghP8', cat: 'Balamand', title: 'University of Balamand — Student Documentary' },
-  { id: '9lrqlQMumKk', cat: 'BAU', title: 'Life at Beirut Arab University' },
-  { id: 'OQUrVNyIJ-o', cat: 'USEK', title: 'We Are Happy — from USEK' },
-];
+import Cinema from './Cinema';
 
 export default function Editorial(){
   const [story, selectStory]=useState(0);
-  const [film, selectFilm]=useState(0);
-  const [playing, play]=useState(false);
   const [draft, setDraft]=useState(false);
   const article=items[story];
   const lastWheel=useRef(0);
@@ -53,7 +44,6 @@ export default function Editorial(){
     node.addEventListener('wheel',wheel,{passive:false});
     return ()=>node.removeEventListener('wheel',wheel);
   },[story]);
-  const video=videos[film];
 
   return <div className="snDesk">
     <section id="about-preview">
@@ -136,22 +126,7 @@ export default function Editorial(){
         </dialog>
       </div>
     </section>
-    <section id="videos">
-      <div className="deskWrap">
-        <div className="deskRule">03　Video library <span>06 films</span></div>
-        <div className="deskHeading"><h2>On campus<span>.</span></h2><a href="https://www.youtube.com/channel/UCrMNx1UrIb9fPvQarhq6hoA" target="_blank" rel="noreferrer">YouTube ↗</a></div>
-        <div className="filmLayout">
-          <div>
-            <div className="deskScreen">
-              {playing?<iframe key={video.id} src={'https://www.youtube-nocookie.com/embed/'+video.id+'?autoplay=1&rel=0'} title={video.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>:
-              <button aria-label={'Play '+video.title} style={{backgroundImage:'linear-gradient(#001c2430,#001c2466),url(https://img.youtube.com/vi/'+video.id+'/hqdefault.jpg),url(/j2.webp)'}} onClick={()=>play(true)}><span>▶</span></button>}
-            </div>
-            <div className="filmCaption"><b>{video.title}</b><a href={'https://www.youtube.com/watch?v='+video.id} target="_blank" rel="noreferrer">Open video ↗</a></div>
-          </div>
-          <div className="filmIndex">{videos.map((v,i)=><button key={v.id} aria-pressed={film===i} onClick={()=>{selectFilm(i);play(true)}}><span>{film===i?'▶':'0'+(i+1)}</span>{v.title}</button>)}</div>
-        </div>
-      </div>
-    </section>
+    <Cinema/>
     <section id="contact-preview">
       <div className="deskWrap">
         <div className="deskRule">04　Contact <span>Shabab News</span></div>

@@ -1,0 +1,40 @@
+.snDesk section#videos{height:380svh;padding:0;overflow:visible;background:#eee;color:#122425;--sea:#008580}
+.snCinema{--push:0;--reveal:0;--fade:1;position:sticky;top:0;isolation:isolate;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 64% 43%,#fff,#dae2e1)}
+.lensIntro,.filmRoom{position:absolute;inset:0}
+.lensIntro{opacity:calc(1 - var(--reveal))}
+.lensText{position:absolute;top:38%;left:8%;opacity:var(--fade);transform:translateX(calc(-10vw * var(--push)))}
+.lensText h2{margin:22px 0 34px}
+.snDesk .lensText button{background:#0adac3;color:#051d21;padding:15px 25px;border-radius:40px;font:700 14px Montserrat,sans-serif}
+.lensCamera{position:absolute;width:min(46vw,68svh);aspect-ratio:1;top:55%;left:calc(71% - 21% * var(--push));background:url(/cine-camera.png) center/contain no-repeat;transform-origin:49% 57%;transform:translate(-49%,-57%) scale(calc(1 + 6 * var(--push) * var(--push)));filter:drop-shadow(1vw 3vh 2vh #16333842)}
+.filmRoom{opacity:var(--reveal);clip-path:circle(calc(var(--reveal)*80vmax) at 50% 55%);background:linear-gradient(#fffdf5be,#fffaf0a8),url(/sunroom.webp) center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-top:80px}
+.snCinema [inert]{pointer-events:none}
+.reelNav{display:flex;align-items:center;width:88%;gap:12px;font-weight:700;font-size:13px}
+.reelNav a{margin-right:auto}
+.snDesk .reelNav button,.snDesk .reelDialog button{width:44px;height:44px;border:1px solid #2334;border-radius:50%;font-size:22px;text-align:center}
+.snDesk .reelNav button:hover{background:#142627;color:white}
+.snDesk .filmRoom h2{text-align:center;font-size:min(5.1vw,8svh);margin:2svh 0 0}
+.reelTrack{width:100%;height:min(44vw,55svh);position:relative;touch-action:pan-y pinch-zoom}
+.reelTrack canvas{width:100%;height:100%;filter:drop-shadow(0 2vh 1.4vh #32190044)}
+.snDesk .reelPlay{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:clamp(56px,6vw,92px);aspect-ratio:1;display:grid;place-items:center;padding-left:5px;background:#12242a59;border:3px solid white;color:white;border-radius:50%;font-size:26px;backdrop-filter:blur(5px)}
+.snDesk .reelPlay:hover{background:#006f6e}
+.reelCaption{font-weight:700;text-align:center;padding:0 16px;font-size:clamp(15px,1.5vw,24px)}
+.reelDots{display:flex}
+.reelDots button{width:38px;height:44px;display:grid;place-items:center}
+.reelDots button:after{content:"";height:4px;border-radius:5px;width:30px;background:#10232240}
+.reelDots button[aria-pressed=true]:after{background:#007f77}
+.reelDialog{background:#0d1616;color:white;width:min(92vw,132svh);padding:14px;margin:auto;border-radius:16px}
+.reelDialog::backdrop{background:#020808e6;backdrop-filter:blur(12px)}
+.reelDialog iframe{width:100%;aspect-ratio:16/9;margin:8px 0 12px}
+.snDesk .reelDialog button{margin-left:auto;display:block;background:#ffffff26}
+body:has(.reelDialog[open]){overflow:hidden}
+@media(max-aspect-ratio:1/1){
+.lensCamera{top:calc(36% + 19% * var(--push));left:50%;width:min(74vw,40svh)}
+.lensText{top:58%;left:0;width:100%;text-align:center}
+.lensText h2{font-size:min(13vw,8svh);margin:12px 0 20px}
+.snDesk .filmRoom h2{font-size:10vw;width:90%;margin:5svh 0 2svh}
+.reelTrack{height:min(80vw,47svh)}
+.reelNav{gap:6px}
+.reelNav a{font-size:11px}
+}
+@media(max-height:560px){.filmRoom{padding-top:72px}.reelTrack{height:35svh}.lensText{top:28%}.lensText h2{font-size:10svh;margin:10px 0}.reelDots{display:none}}
+@media(prefers-reduced-motion:reduce){.snDesk section#videos{height:auto}.snCinema{position:relative;--reveal:1;min-height:570px}.lensIntro{display:none}}
