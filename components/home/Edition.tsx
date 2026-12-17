@@ -76,7 +76,7 @@ export default function Journey(){
         })}
         <div className="journeyBar">
           <div>{scenes.map(([label],i)=><button key={label} onClick={()=>jump(i)} aria-label={label} aria-pressed={active===i}>0{i+1}</button>)}</div>
-          <a href="#latest-news">Latest news ↓</a>
+          <a href="#latest-news">Campus stories ↓</a>
         </div>
       </div>
     </section>

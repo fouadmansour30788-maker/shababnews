@@ -1,0 +1,70 @@
+.snDesk{--ink:#102b2d;--sea:#006e70;color:var(--ink);background:#fcfaf4}
+.snDesk section{scroll-margin-top:78px;padding:clamp(44px,6vw,104px) 0;overflow:clip}
+.snDesk #about-preview{background:linear-gradient(100deg,#faf7eee6,#fff5),url(/sunroom.webp) center/cover}
+.deskWrap{width:min(88%,1240px);margin:auto}
+.deskRule,.deskHeading,.filmCaption,.deskActions,.deskControls{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.deskRule,.snDesk small,.deskArchive figcaption{font:700 11px/1.6 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.deskRule{border-top:1px solid;padding-top:14px;margin-bottom:clamp(36px,5vw,82px)}
+.snDesk h2{font:900 clamp(44px,6.3vw,102px)/.98 Montserrat,sans-serif;letter-spacing:-.072em;color:inherit}
+.snDesk h2 span,.snDesk small,.deskNumbers b{color:var(--sea)}
+.snDesk p{font-size:clamp(15px,1.18vw,19px);line-height:1.65;margin:20px 0;max-width:46ch}
+.snDesk a{font-weight:700;font-size:14px;color:inherit;border-bottom:1px solid;padding-bottom:3px}
+.snDesk a:hover{color:var(--sea)}
+.snDesk button{cursor:pointer;text-align:left;color:inherit}
+.deskActions{justify-content:flex-start;flex-wrap:wrap;gap:20px;margin-top:32px}
+.originSpread,.deskNews,.filmLayout,.deskContact{display:grid;grid-template-columns: .9fr 1.1fr;gap:6%;align-items:center}
+.deskArchive{position:relative;perspective:1200px;min-height:clamp(370px,38vw,550px);display:grid;align-items:center}
+.archivePaper{position:absolute;left:7%;top:0;width:61%;aspect-ratio:4/5;background:url(/newsprint.webp) center/cover;transform:rotate(-13deg);box-shadow:0 22px 38px #35210c42;color:transparent}
+.deskArchive figure{position:relative;margin:8% 0 0 11%;background:white;padding:2.4%;box-shadow:0 26px 50px #35210c38;transform:rotateY(-11deg) rotateZ(5deg);transition:transform .5s}
+.deskArchive figure:is(:hover,:focus-within){transform:none}
+.deskArchive video{width:100%;aspect-ratio:16/9;object-fit:cover;background:black}
+.deskArchive figcaption{padding:13px 0 4px;font-size:10px}
+.deskNumbers{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:6vw}
+.deskNumbers div{border-top:1px solid #102b2d40;padding-top:20px;font-size:13px;font-weight:600}
+.deskNumbers b{display:block;font-size:clamp(34px,4vw,76px);line-height:1.2;letter-spacing:-.07em}
+.deskHeading{align-items:baseline;flex-wrap:wrap;margin-bottom:42px}
+.deskNews{grid-template-columns:1.35fr 1fr;align-items:start}
+.deskPhoto{aspect-ratio:1.8;background:#dfe8e7 center/cover;border-radius:5px;margin-bottom:24px}
+.snDesk h3{font:700 clamp(26px,2.65vw,48px)/1.12 Georgia,serif;letter-spacing:-.035em;margin-top:12px;color:inherit}
+.deskControls{justify-content:flex-start;font:600 12px Montserrat,sans-serif}
+.deskControls button{border:1px solid #102b2d66;border-radius:100%;width:46px;height:46px;text-align:center;font-size:22px}
+.deskControls button:hover{background:var(--ink);color:white}
+.storyIndex button,.filmIndex button{display:flex;align-items:center;gap:18px;width:100%;border-top:1px solid #102b2d33;padding:18px 10px;font:650 15px/1.4 Montserrat,sans-serif;transition:background .25s,padding .25s}
+.storyIndex small{display:block;margin-bottom:5px;font-size:10px}
+.storyIndex button:is(:hover,[aria-pressed=true]){background:#dcefeb;padding-left:18px}
+.storyIndex span,.filmIndex span{font-size:12px;opacity:.72}
+.snDesk #videos{background:radial-gradient(ellipse at 20% 60%,#114044,#081a20 65%);color:#fff;--sea:#70e2d3}
+.filmLayout{grid-template-columns:1.85fr 1fr;gap:4%;align-items:start;perspective:1400px}
+.deskScreen{aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 24px 70px #020b0d7a}
+.deskScreen :is(button,iframe){width:100%;height:100%;display:grid;place-items:center;background-size:cover;background-position:center}
+.deskScreen span{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;color:var(--ink);background:#87efde;font-size:23px;transition:transform .3s}
+.deskScreen button:hover span{transform:scale(1.12)}
+.filmCaption{margin-top:20px;flex-wrap:wrap}
+.filmIndex button{border-color:#ffffff38;padding:21px 12px}
+.filmIndex button:is(:hover,[aria-pressed=true]){background:#ffffff10;color:#92f2e3}
+.snDesk #contact-preview{background:linear-gradient(125deg,#d8f1e9,#faf8f1)}
+.deskContact form{background:#fffdf7;padding:clamp(24px,4vw,60px);box-shadow:0 25px 70px #1237341a;border-top:6px solid var(--sea)}
+.deskFields{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.deskContact label{display:block;font-size:13px;font-weight:650;margin-top:22px;min-width:0}
+.deskContact :is(input,textarea){width:100%;background:transparent;border-bottom:1px solid #102b2d70;display:block;font:400 16px/1.5 Montserrat,sans-serif;padding:9px 0;color:var(--ink)}
+.deskContact button{background:var(--ink);color:white;padding:15px 24px;border-radius:40px;margin-top:24px;font-weight:700}
+.deskContact form p{font-size:13px;margin-bottom:0}
+@keyframes pageLift{from{opacity:.6;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes driftPaper{from{transform:translateY(16%) rotate(-21deg)}to{transform:translateY(-6%) rotate(-6deg)}}
+@media(prefers-reduced-motion:no-preference){
+.deskNews article{animation:pageLift .42s ease-out}
+@supports(animation-timeline:view()){
+.snDesk h2,.deskNumbers,.deskContact form,.filmLayout,.storyIndex{animation:pageLift linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.archivePaper{animation:driftPaper linear both;animation-timeline:view()}
+}}
+@media(max-width:900px){
+.originSpread,.deskNews,.filmLayout,.deskContact{grid-template-columns:100%;gap:32px}
+.deskArchive{min-height:0;aspect-ratio:1.3;width:min(100%,550px);margin:10px auto}
+.deskNumbers{grid-template-columns:1fr 1fr}
+.storyIndex{display:none}
+.filmIndex button{padding:13px 8px}
+.deskHeading{margin-bottom:26px}
+.deskRule{letter-spacing:.08em;font-size:10px}
+}
+@media(max-width:540px){.deskFields{grid-template-columns:100%}.deskActions{gap:15px}.snDesk a{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.snDesk *{transition:none!important;animation:none!important}}
