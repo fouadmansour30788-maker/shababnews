@@ -1,4 +1,3 @@
-import { Band, Invite } from "@/components/Folio";
 import Feature from "@/components/Feature";
 import ContactForm from "@/components/ContactForm";
 
@@ -34,211 +33,27 @@ export default function ContactPage() {
   return (
     <>
       <Feature page="contact" />
-
-      <section id="browse" className="section" style={{ paddingTop: 40 }}>
-        <div className="container">
-          <div className="contact-layout">
-            <div className="contact-cards">
-              <h2 className="folioHeading">The newsroom</h2>
-              <div className="contact-card">
-                <div className="contact-icon">
-                  <i className="fas fa-envelope" />
-                </div>
-                <div>
-                  <h4>Email Us</h4>
-                  <p>
-                    <a
-                      href="mailto:Info@shababnews.net"
-                      style={{ color: "var(--accent)" }}
-                    >
-                      Info@shababnews.net
-                    </a>
-                  </p>
-                  <p>
-                    <a
-                      href="mailto:firas@shababnews.net"
-                      style={{ color: "var(--accent)" }}
-                    >
-                      firas@shababnews.net
-                    </a>
-                  </p>
-                  <p>
-                    <a
-                      href="mailto:article@shababnews.net"
-                      style={{ color: "var(--accent)" }}
-                    >
-                      article@shababnews.net
-                    </a>
-                  </p>
-                </div>
-              </div>
-              <div className="contact-card">
-                <div className="contact-icon">
-                  <i className="fas fa-phone" />
-                </div>
-                <div>
-                  <h4>Call Us</h4>
-                  <p>
-                    <a href="tel:06625004" style={{ color: "inherit" }}>
-                      06 625 004
-                    </a>
-                  </p>
-                  <p>
-                    <a href="tel:03901029" style={{ color: "inherit" }}>
-                      03 901 029
-                    </a>{" "}
-                    &nbsp;|&nbsp;{" "}
-                    <a href="tel:76901029" style={{ color: "inherit" }}>
-                      76 901 029
-                    </a>
-                  </p>
-                </div>
-              </div>
-              <div className="contact-card">
-                <div className="contact-icon">
-                  <i className="fas fa-map-marker-alt" />
-                </div>
-                <div>
-                  <h4>Visit Us</h4>
-                  <p>Lebanon, Tripoli</p>
-                  <p>Marmaroun Street, facing Trust</p>
-                  <p>Ground Floor</p>
-                </div>
-              </div>
-              <div className="contact-card">
-                <div
-                  className="contact-icon"
-                  style={{
-                    background: "linear-gradient(135deg,#15b3b8,#0b7d81)",
-                  }}
-                >
-                  <i className="fas fa-share-nodes" />
-                </div>
-                <div>
-                  <h4>Follow Us</h4>
-                  <div className="contact-socials">
-                    <a
-                      href="https://www.facebook.com/shababnewslb"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="s-fb"
-                    >
-                      <i className="fab fa-facebook-f" /> Facebook
-                    </a>
-                    <a
-                      href="https://www.instagram.com/shababnews/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="s-ig"
-                    >
-                      <i className="fab fa-instagram" /> Instagram
-                    </a>
-                    <a
-                      href="https://www.youtube.com/channel/UCrMNx1UrIb9fPvQarhq6hoA"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="s-yt"
-                    >
-                      <i className="fab fa-youtube" /> YouTube
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div className="rule">Write to us</div>
-              <ContactForm />
-            </div>
-          </div>
+      <ContactForm map={MAP} />
+      <section className="sheet paperFAQ">
+        <small>07.4　|　FAQ</small>
+        <div className="headrow">
+          <h2>
+            Frequently
+            <br />
+            asked questions<b>.</b>
+          </h2>
+          <p>
+            Quick answers about contacting the newsroom and contributing to
+            Shabab News.
+          </p>
         </div>
+        {faqs.map((f, i) => (
+          <details key={f.q} open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
       </section>
-
-      {/* Office / map */}
-      <section className="coast">
-        <h2>Find us in Tripoli</h2>
-        <a
-          className="editionButton"
-          href="https://maps.google.com/?q=34.4388138,35.835361"
-        >
-          Get directions ↗
-        </a>
-      </section>
-      <section id="office" className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <div
-            className="section-header"
-            style={{ textAlign: "left", marginBottom: 22 }}
-          >
-            <div className="section-tag">Our office</div>
-            <h2 className="section-title" style={{ color: "#15b3b8" }}>
-              Office location
-            </h2>
-          </div>
-          <div
-            style={{
-              borderRadius: "var(--radius)",
-              overflow: "hidden",
-              border: "1px solid var(--glass-border)",
-              boxShadow: "var(--glass-shadow)",
-            }}
-          >
-            <iframe
-              src={MAP}
-              style={{
-                width: "100%",
-                height: 460,
-                border: 0,
-                display: "block",
-              }}
-              loading="lazy"
-              allowFullScreen
-              title="Shabab News — Tripoli, Lebanon"
-            />
-          </div>
-        </div>
-      </section>
-
-      <Invite
-        title="Your story belongs here."
-        label="Submit a story"
-        link="mailto:article@shababnews.net?subject=Student%20story"
-      />
-      {/* FAQ */}
-      <section className="section" style={{ background: "var(--primary-alt)" }}>
-        <div className="container">
-          <div className="section-header" style={{ textAlign: "left" }}>
-            <div className="section-tag">FAQ</div>
-            <h2 className="section-title" style={{ color: "#15b3b8" }}>
-              Frequently asked questions
-            </h2>
-          </div>
-          <div
-            style={{
-              maxWidth: 820,
-              display: "flex",
-              flexDirection: "column",
-              gap: 12,
-            }}
-          >
-            {faqs.map((f) => (
-              <details key={f.q} className="faq-item">
-                <summary>{f.q}</summary>
-                <div className="faq-a">{f.a}</div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-      <Band label="Stay connected" title="Follow the newsroom.">
-        <div className="routes">
-          <a href="https://www.instagram.com/shababnews/">Instagram ↗</a>
-          <a href="https://www.facebook.com/shababnewslb">Facebook ↗</a>
-          <a href="https://www.youtube.com/channel/UCrMNx1UrIb9fPvQarhq6hoA">
-            YouTube ↗
-          </a>
-        </div>
-      </Band>
     </>
   );
 }

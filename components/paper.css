@@ -1,0 +1,976 @@
+body:has(.paperHero) {
+  --print: #222120;
+  --aqua: #009e9f;
+  --stock: #faf3e8;
+  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 190 190' width='190' height='190' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23p)' opacity='.145' d='M0 0h190v190H0z'/%3E%3C/svg%3E");
+}
+body:has(.paperHero) main {
+  background: var(--grain), var(--stock);
+  color: var(--print);
+}
+body:has(.paperHero)
+  main
+  .paperHero
+  ~ section:not(.invite):not(.joinPaper):not(:has(.frames)) {
+  background: transparent !important;
+  color: var(--print);
+}
+body:has(.paperHero) nav.navbar {
+  width: 92%;
+  inset: 18px 4% auto;
+  padding: 0 2.3vw;
+  border-radius: 60px;
+  height: clamp(62px, 6vw, 86px);
+  background: #fffaf1eb;
+  color: #222;
+  box-shadow: 0 10px 32px #25190729;
+  border: 1px solid white;
+}
+body:has(.paperHero) nav.navbar .navbar-links a {
+  color: #222;
+  font-size: clamp(12px, 1.05vw, 18px);
+  font-weight: 750;
+  padding: 9px 0.75vw;
+  white-space: nowrap;
+}
+body:has(.paperHero) nav.navbar .navbar-links a.active {
+  color: white;
+  background: #008d90;
+}
+body:has(.paperHero) nav.navbar .hamburger span {
+  background: #222;
+}
+body:has(.paperHero) nav.navbar .lang-toggle {
+  color: #222;
+}
+body:has(.paperHero) .navbar-logo:after {
+  content: "SHABAB\A NEWS";
+  white-space: pre;
+  color: #222;
+  font:
+    900 18px/0.88 Montserrat,
+    Arial,
+    sans-serif;
+  letter-spacing: -1px;
+}
+body:has(.paperHero) .navbar-logo span {
+  width: 52px !important;
+  height: 36px !important;
+  mask: none !important;
+  background: #049b9e !important;
+  clip-path: polygon(
+    0 60%,
+    38% 14%,
+    57% 44%,
+    91% 0,
+    91% 37%,
+    56% 82%,
+    36% 52%,
+    0 98%
+  );
+}
+body:has(.paperHero) .navbar-inner > div:not(.navbar-links) {
+  gap: 8px;
+}
+body:has(.paperHero) .navbar-inner > div a:not(.lang-toggle) {
+  display: none;
+}
+body:has(.paperHero) footer.site-footer {
+  background: var(--grain), #202020;
+  color: white;
+}
+body:has(.paperHero) footer.site-footer .footer-brand-text:after {
+  content: ".";
+  color: #00a5a7;
+  font-size: 5vw;
+}
+main .paperHero {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  padding: 0;
+  align-items: center;
+  min-height: 0;
+  background: none;
+  color: var(--print);
+  isolation: isolate;
+}
+.paperCopy {
+  padding: clamp(128px, 13vw, 235px) 0 7vw 5vw;
+  z-index: 1;
+  animation: newsEnter 0.65s ease-out;
+}
+.paperHero .paperCopy small,
+.sheet > small,
+.paperSplit small,
+main .paperHero ~ section .rule {
+  display: block;
+  font:
+    800 clamp(12px, 1.15vw, 19px)/1.3 Montserrat,
+    Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #222;
+  margin: 0 0 1.6vw;
+}
+.paperHero .paperCopy small:first-letter,
+.sheet > small:first-letter,
+.paperSplit small:first-letter,
+.paperHero b,
+.sheet b,
+.paperSplit b {
+  color: var(--aqua);
+}
+.paperHero .paperCopy h1,
+.sheet h2,
+.paperSplit h2,
+main .paperHero ~ section :is(.folioHeading, .folio h2) {
+  font:
+    900 clamp(34px, 4.25vw, 88px)/1 Montserrat,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.065em;
+  color: inherit;
+  margin: 0 0 1.8vw;
+  text-wrap: balance;
+}
+.paperHero .paperCopy h1 {
+  font-size: clamp(44px, 6.55vw, 140px);
+  line-height: 0.98;
+}
+.paperHero h1 span {
+  display: block;
+}
+.paperHero:is(.issue-news, .issue-magazine, .issue-universities) h1 {
+  font-size: clamp(36px, 5.05vw, 104px);
+}
+.paperHero.issue-universities h1 span {
+  color: var(--aqua);
+}
+.paperHero.issue-magazine h1 {
+  text-transform: uppercase;
+  letter-spacing: -0.075em;
+}
+.paperHero .paperCopy p,
+.sheet p,
+.paperSplit p {
+  font:
+    500 clamp(15px, 1.38vw, 23px)/1.38 Montserrat,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.025em;
+  margin: 0 0 2vw;
+  color: inherit;
+  max-width: 42ch;
+}
+.inkBtn,
+.outlineBtn,
+.paperLink {
+  display: inline-flex;
+  align-items: center;
+  font:
+    750 clamp(14px, 1.2vw, 22px) Montserrat,
+    Arial,
+    sans-serif;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  background: #008f91;
+  color: white;
+  padding: 1em 1.45em;
+  transition: transform 0.25s;
+}
+.outlineBtn,
+.paperLink {
+  background: none;
+  color: #222;
+  border: 1px solid;
+}
+.paperLink {
+  border: 0;
+  padding-inline: 1em;
+}
+.inkBtn:hover,
+.outlineBtn:hover,
+.paperLink:hover {
+  transform: translateY(-3px);
+}
+.paperArt {
+  align-self: stretch;
+  position: relative;
+  min-height: 55vw;
+  clip-path: polygon(24% 0, 100% 0, 100% 96%, 0 100%);
+}
+.paperArt > img,
+.paperArt > video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  inset: 0;
+}
+.paperArt:has(video) {
+  clip-path: none;
+  min-height: 30vw;
+  margin: 115px 3vw 35px 0;
+}
+.paperArt > video {
+  object-fit: contain;
+  background: #111;
+}
+:is(.issue-about, .issue-contact) .paperArt {
+  clip-path: none;
+  mix-blend-mode: multiply;
+  mask-image:
+    linear-gradient(to right, transparent, #000 17%),
+    linear-gradient(transparent, #000 10% 94%, transparent);
+  mask-composite: intersect;
+  margin: 6vw 0 0 -7vw;
+  min-height: 56vw;
+}
+:is(.issue-about, .issue-contact) .paperArt img {
+  object-fit: fill;
+}
+.issue-contact .paperArt svg {
+  width: 54%;
+  position: absolute;
+  left: -22%;
+  bottom: 4%;
+  fill: none;
+  stroke: #00a6a5;
+  stroke-width: 4px;
+  stroke-dasharray: 10 10;
+  animation: inkPath 10s linear infinite;
+}
+@keyframes inkPath {
+  to {
+    stroke-dashoffset: -400;
+  }
+}
+.issue-contact .inkBtn,
+.mailPanel .inkBtn,
+.pitch .inkBtn {
+  border-radius: 40px;
+}
+.issue-universities .paperArt img {
+  padding-top: 6vw;
+  background: #92cdf3;
+}
+.issue-magazine .paperArt {
+  clip-path: none;
+  min-height: 69vw;
+}
+.issue-magazine .paperArt:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #007d87, #16ccd1);
+  clip-path: polygon(100% 14%, 100% 84%, 0 99%);
+}
+.issue-magazine .paperArt img,
+.mast {
+  position: absolute;
+  width: 72%;
+  height: 77%;
+  inset: 17% auto auto 18%;
+  transform: rotate(-9deg);
+  border-radius: 5px;
+}
+.issue-magazine .paperArt img {
+  box-shadow:
+    -4px 3px #3d3936,
+    0 6px #eee,
+    0 12px #ddd,
+    0 15px #333,
+    -20px 27px 32px #2119;
+}
+.mast {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6%;
+  color: white;
+  font:
+    900 4.3vw/0.93 Montserrat,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.06em;
+  background:
+    linear-gradient(#00132280, transparent 30% 53%, #001721d9),
+    linear-gradient(90deg, #0007, transparent 3%, #fff3 4%, transparent 6%);
+}
+.mast strong {
+  font-size: 2.45vw;
+  line-height: 0.91;
+}
+.mast b {
+  font-size: 6vw;
+  color: #00cbcd;
+}
+.mast small {
+  display: block;
+  font-size: 1.4vw;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 0.6em;
+}
+main .sheet,
+main .paperSplit {
+  padding: 5vw 5%;
+  border-top: 1px solid #46280b21;
+  scroll-margin-top: 110px;
+}
+.headrow,
+.paperSplit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+  align-items: center;
+}
+.headrow {
+  grid-template-columns: 1.3fr 1fr;
+  margin-bottom: 2vw;
+}
+.paperSplit > img {
+  width: 100%;
+  height: 36vw;
+  object-fit: cover;
+}
+.sheet video {
+  width: 100%;
+  max-height: 560px;
+  background: #151515;
+  object-fit: contain;
+}
+.riseLine {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.15vw;
+}
+.riseLine img {
+  width: 100%;
+  aspect-ratio: 1.05;
+  object-fit: cover;
+  clip-path: polygon(0 5%, 100% 0, 100% 94%, 0 100%);
+}
+.riseLine article:first-child img {
+  filter: grayscale(1);
+}
+.riseLine strong,
+.figures strong {
+  font-size: 2.35vw;
+  letter-spacing: -0.06em;
+  display: block;
+  color: var(--aqua);
+  line-height: 1.3;
+}
+.riseLine strong:before {
+  content: "";
+  display: block;
+  height: 14px;
+  background:
+    radial-gradient(circle closest-side, #009e9f 95%, transparent),
+    linear-gradient(transparent 40%, #009e9f 40% 60%, transparent 60%);
+  width: 109%;
+  transform: rotate(-5.8deg);
+  margin: 0.8vw 0;
+}
+.riseLine h3,
+.mailPanel h3 {
+  font-size: clamp(16px, 1.5vw, 28px);
+  line-height: 1.1;
+  margin: 0.4em 0;
+}
+.riseLine p {
+  font-size: clamp(13px, 1.08vw, 19px);
+}
+.founder img {
+  object-position: 50% 24%;
+  transform: rotate(-4deg);
+  border: 12px solid #efe2cb;
+  box-shadow: 3px 7px 16px #38260638;
+}
+.founder h2 {
+  font-size: clamp(26px, 3vw, 55px);
+}
+.handset {
+  display: flex;
+  align-items: center;
+}
+.handset > img {
+  width: 65%;
+  transform: rotate(-6deg);
+  box-shadow: 0 10px 22px #34230952;
+}
+.handset > div {
+  background: #fff;
+  padding: 2.8vw 0.7vw;
+  border: 0.75vw solid #171717;
+  border-radius: 3vw;
+  transform: rotate(8deg);
+  width: 39%;
+  margin-left: -4%;
+  font-size: 1.45vw;
+  font-weight: 900;
+  line-height: 1.1;
+  box-shadow: 1vw 2vw 2vw #0004;
+}
+.handset div img {
+  width: 100%;
+  margin: 1vw 0;
+  aspect-ratio: 0.94;
+  object-fit: cover;
+}
+.figures {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  text-align: center;
+  font-weight: 700;
+}
+.figures div + div {
+  border-left: 1px solid #2313;
+}
+.figures strong {
+  font-size: 4vw;
+  font-weight: 900;
+}
+main .paperHero ~ section.joinPaper {
+  background: #008e90 !important;
+  color: white;
+  padding: 0;
+}
+.joinPaper > div {
+  padding: 3vw;
+}
+.joinPaper small {
+  color: white;
+}
+.joinPaper .inkBtn {
+  background: #fff5e9;
+  color: #222;
+}
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4vw;
+}
+.reasons button {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  text-align: left;
+  border: 1px solid transparent;
+  background: #fffaf372;
+  padding: 2vw;
+  box-shadow: 0 7px 23px #37271320;
+  border-radius: 16px;
+  cursor: pointer;
+  color: #222;
+}
+.reasons button:is(:hover, [aria-pressed="true"]),
+.paperFAQ details[open] {
+  border-color: var(--aqua);
+}
+.reasons i,
+.reasons span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #008684;
+  background: #c3ece6;
+  font-size: 22px;
+}
+.reasons span {
+  margin-top: auto;
+  border: 1px solid #777;
+  color: #222;
+  background: none;
+  width: 40px;
+}
+.reasons strong {
+  font-size: clamp(17px, 1.85vw, 36px);
+  letter-spacing: -0.05em;
+  margin: 0.8em 0 0.4em;
+}
+.reasons p {
+  font-size: clamp(14px, 1.17vw, 20px);
+}
+.mailPanel form > div {
+  display: flex;
+  gap: 10px;
+}
+.mailPanel :is(input, select, textarea) {
+  border: 1px solid #20202055;
+  width: 100%;
+  min-width: 0;
+  color: #222;
+  background: #fff6;
+  font:
+    500 16px Montserrat,
+    Arial,
+    sans-serif;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.mailPanel iframe {
+  width: 100%;
+  aspect-ratio: 1.22;
+  border: 0;
+  border-radius: 14px;
+}
+.mailPanel > div {
+  border-left: 1px solid #3334;
+  padding-left: 4vw;
+}
+.mailPanel a {
+  color: #005e60;
+  font-weight: 700;
+}
+.pitch img {
+  mask-image: linear-gradient(to right, black 72%, transparent);
+}
+.paperFAQ details {
+  border: 1px solid #2225;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  padding: 18px 22px;
+}
+.paperFAQ summary {
+  font-weight: 750;
+  cursor: pointer;
+}
+.paperFAQ details p {
+  max-width: none;
+  margin: 14px 0 0;
+  font-size: 16px;
+}
+.panorama {
+  grid-template-columns: 36% 59%;
+}
+.pano {
+  overflow: auto;
+  scrollbar-width: none;
+  border-radius: 14px;
+}
+.pano img {
+  display: block;
+  width: 136%;
+  max-width: none;
+  height: 26vw;
+  object-fit: cover;
+  object-position: 50% 76%;
+}
+.miniViews {
+  display: flex;
+  gap: 1%;
+  margin-top: 9px;
+}
+.miniViews button {
+  width: 19.2%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: none;
+}
+.miniViews img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.5;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.miniViews button[aria-pressed="true"] {
+  outline: 3px solid var(--aqua);
+  border-radius: 9px;
+}
+.paperHero ~ section .orbit .scenePic {
+  background: url(/paper/7.webp) center/cover;
+}
+.orbit .scenePic > div {
+  display: none;
+}
+.issue-universities ~ section .folioPair:has(.orbit) .orbit {
+  order: 2;
+}
+.issue-universities ~ section .orbit button {
+  aspect-ratio: 1;
+  font-size: clamp(11px, 1vw, 17px);
+  overflow-wrap: anywhere;
+}
+main .paperHero.issue-universities ~ section:has(.frames) {
+  background: none !important;
+  color: #222;
+}
+main .paperHero.issue-universities ~ section:has(.frames) :is(.rule, h2) {
+  color: #222;
+}
+.issue-universities ~ section .folioWrap:has(.screen) {
+  display: grid;
+  grid-template-columns: 37% 60%;
+  column-gap: 3%;
+  align-content: center;
+}
+.issue-universities ~ section .screen {
+  grid-column: 2;
+  grid-row: 1/4;
+  margin: 0;
+}
+.issue-universities ~ section .frames {
+  grid-column: 2;
+  grid-row: 4;
+  transform: none;
+  border: 0;
+  border-radius: 0;
+  gap: 6px;
+  margin: 10px 0;
+  padding: 0;
+  background: transparent;
+}
+.issue-universities ~ section .frames button {
+  flex: 1 0 23%;
+  font-size: 12px;
+  padding: 8px;
+  border-radius: 8px;
+}
+.issue-magazine ~ section .spread article img {
+  width: 100%;
+  height: 12vw;
+  object-fit: cover;
+  margin-bottom: 14px;
+}
+.issue-magazine ~ section .spread article {
+  padding: 6% 8%;
+}
+.issue-magazine ~ section .step {
+  border-radius: 50px;
+  box-shadow: 0 6px 16px #4323;
+  background: #fff9;
+  padding: 6px;
+  max-width: 1050px;
+  margin-inline: auto;
+}
+.issue-magazine ~ section .mag-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2vw;
+  border-bottom: 16px solid #996340;
+  box-shadow: 0 12px 12px -11px #371a08;
+}
+.issue-magazine ~ section .mag-card {
+  min-width: 0;
+}
+.issue-magazine ~ section .mag-cover {
+  box-shadow: 4px 5px 10px #3016;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .paperSplit > img,
+    .riseLine article,
+    .reasons button,
+    .sheet video {
+      animation: pageLift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    @keyframes pageLift {
+      from {
+        translate: 0 35px;
+        opacity: 0.1;
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paperCopy,
+  .issue-contact .paperArt svg {
+    animation: none;
+  }
+}
+@media (max-width: 1080px) {
+  body:has(.paperHero) nav.navbar .navbar-links {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  main .paperHero,
+  .paperSplit,
+  .headrow,
+  .issue-universities ~ section .folioWrap:has(.screen) {
+    display: block;
+  }
+  .paperCopy {
+    padding: 116px 6% 24px;
+  }
+  .paperHero .paperCopy h1 {
+    font-size: clamp(37px, 10vw, 64px);
+    margin: 15px 0;
+  }
+  .paperHero .paperCopy p,
+  .sheet p,
+  .paperSplit p {
+    margin-bottom: 20px;
+  }
+  .paperArt,
+  .issue-magazine .paperArt,
+  :is(.issue-about, .issue-contact) .paperArt {
+    min-height: 95vw;
+    margin: 0;
+    clip-path: none;
+  }
+  .issue-magazine .paperArt {
+    min-height: 114vw;
+  }
+  .issue-magazine .paperArt img,
+  .mast {
+    width: 70%;
+    height: 84%;
+    inset: 5% auto auto 16%;
+  }
+  .mast {
+    font-size: 8vw;
+  }
+  .mast strong {
+    font-size: 5vw;
+  }
+  .mast b {
+    font-size: 12vw;
+  }
+  .mast small {
+    font-size: 3vw;
+  }
+  .paperHero .paperArt:has(video) {
+    margin: 0;
+    min-height: 60vw;
+  }
+  .issue-universities .paperArt img {
+    padding: 0;
+  }
+  main .sheet,
+  main .paperSplit {
+    padding: 38px 6%;
+  }
+  .sheet h2,
+  .paperSplit h2 {
+    margin: 16px 0;
+  }
+  .paperSplit > img {
+    height: 76vw;
+    margin-bottom: 24px;
+  }
+  .riseLine,
+  .reasons,
+  .figures {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .riseLine article {
+    margin: 0 !important;
+  }
+  .riseLine strong,
+  .figures strong {
+    font-size: 26px;
+  }
+  .riseLine strong:before {
+    transform: none;
+    width: 100%;
+  }
+  .reasons button {
+    padding: 14px;
+  }
+  .reasons strong {
+    font-size: 16px;
+  }
+  .reasons i {
+    width: 36px;
+  }
+  .reasons p {
+    font-size: 13px;
+  }
+  .figures div + div {
+    border: 0;
+  }
+  .handset {
+    margin: 32px 0;
+  }
+  .handset > div {
+    font-size: 3vw;
+    padding: 5vw 1vw;
+  }
+  .joinPaper > div {
+    padding: 6%;
+  }
+  .mailPanel > div {
+    border: 0;
+    padding: 30px 0 0;
+  }
+  .pano img {
+    height: 60vw;
+  }
+  .pano {
+    margin-top: 24px;
+  }
+  .issue-magazine ~ section .mag-grid {
+    grid-template-columns: repeat(5, 155px);
+    overflow-x: auto;
+    padding-top: 8px;
+  }
+  .issue-magazine ~ section .spread article img {
+    height: 30vw;
+  }
+  .issue-universities ~ section .frames button {
+    flex-basis: 125px;
+  }
+  body:has(.paperHero) .navbar-logo:after {
+    font-size: 14px;
+  }
+  body:has(.paperHero) nav.navbar {
+    padding: 0 12px;
+  }
+  body:has(.paperHero) .navbar-logo span {
+    width: 36px !important;
+  }
+}
+.paperHero .paperCopy small:first-letter,
+.sheet > small:first-letter,
+.paperSplit small:first-letter {
+  color: inherit;
+}
+.paperHero .paperCopy small b {
+  color: var(--aqua);
+}
+.paperHero.issue-events {
+  padding: 0;
+}
+.paperHero .paperArt .editionTicket {
+  position: absolute;
+  inset: auto 7% 12% auto;
+  width: max-content;
+  max-width: 84%;
+  margin: 0;
+}
+.issue-universities #browse,
+.issue-universities ~ section#browse {
+  position: relative;
+}
+.issue-universities ~ section#browse:before {
+  content: "";
+  position: absolute;
+  inset: 0 53% 0 0;
+  background: url(/paper/5.webp) center/cover;
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
+}
+.issue-universities ~ section#browse .container {
+  margin-left: 47%;
+  width: 50%;
+  max-width: none;
+  padding-inline: 1%;
+}
+.uniCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+.uniCards button {
+  text-align: left;
+  padding: 0 0 14px;
+  background: #fffbf2;
+  border: 0;
+  border-radius: 9px;
+  box-shadow: 0 5px 15px #2312;
+  overflow: hidden;
+  color: #222;
+  cursor: pointer;
+  transition: translate 0.25s;
+}
+.uniCards button:hover {
+  translate: 0 -6px;
+}
+.uniCards button div {
+  aspect-ratio: 1.2;
+  background: center/cover;
+}
+.uniCards strong,
+.uniCards span {
+  display: block;
+  padding: 8px 9px 0;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+.uniCards span {
+  font-size: 13px;
+}
+.issue-universities ~ section .sc-toolbar {
+  gap: 12px;
+}
+.issue-universities ~ section .sc-search {
+  min-width: 0;
+  flex-basis: 100%;
+}
+.issue-universities ~ section .sc-grid-head {
+  flex-wrap: wrap;
+}
+.issue-magazine ~ section .routes {
+  grid-template-columns: 1.2fr 1fr;
+}
+.issue-magazine ~ section .routes a:first-child {
+  grid-row: span 3;
+}
+.issue-magazine ~ section .routes a:first-child .tilePic {
+  height: 22vw;
+}
+.issue-magazine ~ section .routes a:not(:first-child) .tilePic {
+  float: left;
+  width: 34%;
+  height: 7vw;
+  margin-right: 14px;
+}
+.issue-magazine ~ section .routes a:not(:first-child) h3 {
+  font-size: clamp(16px, 1.6vw, 30px);
+}
+.issue-magazine ~ section .mag-card .mag-cover-month {
+  font-size: clamp(16px, 1.55vw, 26px);
+}
+.issue-magazine ~ section .mag-card .mag-cover-brand {
+  font-size: 10px;
+  letter-spacing: 0.03em;
+}
+.issue-magazine ~ section .mag-card .mag-cover {
+  min-height: 218px;
+  padding: 14px 10px;
+}
+.mailPanel iframe {
+  background: url(/edition/7.webp) center/cover;
+}
+@media (max-width: 960px) {
+  .issue-universities ~ section#browse:before {
+    display: none;
+  }
+  .issue-universities ~ section#browse .container {
+    margin: auto;
+    width: 92%;
+  }
+  .issue-magazine ~ section .routes {
+    grid-template-columns: 1fr;
+  }
+  .issue-magazine ~ section .routes a:first-child .tilePic {
+    height: 48vw;
+  }
+  .issue-magazine ~ section .routes a:not(:first-child) .tilePic {
+    height: 20vw;
+  }
+}
+@media (max-width: 620px) {
+  .uniCards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .paperHero .paperArt .editionTicket {
+    padding: 14px 46px 14px 16px;
+  }
+  .paperHero .paperArt .editionTicket strong {
+    font-size: 22px;
+  }
+}

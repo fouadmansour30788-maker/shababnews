@@ -164,7 +164,7 @@ export default function EventsPage() {
 
       <section id="browse" className="section" style={{ paddingTop: 44 }}>
         <div className="container">
-          <div className="rule">Calendar and events</div>
+          <div className="rule">01　|　Calendar and events</div>
           <h2 className="folioHeading">Event calendar</h2>
           <div className="tags months">
             {[5, 6, 7].map((m) => (

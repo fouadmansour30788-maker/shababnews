@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Band, Compare, Majors, Films } from "@/components/Folio";
-import Feature from "@/components/Feature";
+import Feature, { Panorama } from "@/components/Feature";
 import { universities, uniTypes, type University } from "@/lib/universities";
 
 const TEAL = "#15b3b8";
@@ -56,7 +56,8 @@ export default function UniversitiesPage() {
     () => universities.reduce((s, u) => s + u.majors.length, 0),
     [],
   );
-  const gridKey = `${type}-${q}`;
+  const gridKey = `${type}-${q}-${major}`;
+  const [expanded, setExpanded] = useState(false);
 
   return (
     <>
@@ -70,13 +71,14 @@ export default function UniversitiesPage() {
         detail={`${universities.length} universities · ${totalMajors} major listings`}
       />
 
+      <Panorama />
       <section id="browse" className="section" style={{ paddingTop: 44 }}>
         <div className="container">
           {/* Hero */}
 
           {/* Search + type filter */}
-          <div className="rule">Directory</div>
-          <h2 className="folioHeading">Explore universities</h2>
+          <div className="rule">02　|　Directory</div>
+          <h2 className="folioHeading">Find Your University</h2>
           <div className="sc-toolbar">
             <div className="sc-search">
               <i className="fas fa-search" />
@@ -122,43 +124,31 @@ export default function UniversitiesPage() {
             </div>
           )}
 
-          <div
-            className="campusList"
-            key={gridKey}
-            style={{ perspective: 1300 }}
-          >
-            {filtered.map((u, i) => (
-              <details key={u.id} open={i === 0} name="campus">
-                <summary>
-                  {logoOf(u) && <img alt="" src={logoOf(u)} />}
-                  <span>
-                    {u.name}
-                    <small>{u.location}</small>
-                  </span>
-                </summary>
-                <div className="campusBody">
-                  <div
-                    style={{
-                      backgroundImage:
-                        "url(" + u.image + "),url(/edition/3.webp)",
-                    }}
-                  />
-                  <article>
-                    <p>{u.description}</p>
-                    <button
-                      className="editionButton"
-                      onClick={() => setActive(u)}
-                    >
-                      View programmes ↗
-                    </button>
-                  </article>
-                </div>
-              </details>
+          <div className="uniCards" key={gridKey}>
+            {filtered.slice(0, expanded ? filtered.length : 4).map((u) => (
+              <button key={u.id} onClick={() => setActive(u)}>
+                <div
+                  style={{
+                    backgroundImage:
+                      "url(" + u.image + "),url(/edition/3.webp)",
+                  }}
+                />
+                <strong>{u.short}</strong>
+                <span>{u.name}</span>
+              </button>
             ))}
-            {filtered.length === 0 && (
-              <p className="sc-empty">No universities match your search.</p>
-            )}
           </div>
+          {!filtered.length && <p>No universities match these filters.</p>}
+          {filtered.length > 4 && (
+            <button
+              className="outlineBtn"
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded
+                ? "Show fewer ↑"
+                : "View all " + filtered.length + " universities ↓"}
+            </button>
+          )}
         </div>
       </section>
       <Majors
@@ -169,8 +159,22 @@ export default function UniversitiesPage() {
           document.getElementById("browse")?.scrollIntoView();
         }}
       />
+      <section className="paperSplit aid">
+        <img src="/paper/6.webp" alt="" />
+        <div>
+          <small>04　────────</small>
+          <h2>Compare &amp; Scholarships</h2>
+          <p>
+            Compare programmes and ask each admissions office about its tuition,
+            scholarship deadlines and student support.
+          </p>
+          <a className="outlineBtn" href="#comparison">
+            Compare universities ↓
+          </a>
+        </div>
+      </section>
       <Compare uni />
-      <Films label="Campus films" />
+      <Films label="05　|　Student video stories" />
       <Band title="Before you apply" label="Admissions">
         <div className="campusList">
           {[

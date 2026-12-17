@@ -74,7 +74,7 @@ export default function SchoolsPage() {
       <section id="browse" className="section" style={{ paddingTop: 44 }}>
         <div className="container">
           {/* Search + language filter */}
-          <div className="rule">Directory</div>
+          <div className="rule">01　|　Directory</div>
           <h2 className="folioHeading">School directory</h2>
           <div className="sc-toolbar">
             <div className="sc-search">

@@ -158,6 +158,7 @@ export default function NewsPage() {
 
       <section id="browse" className="section" style={{ paddingTop: 44 }}>
         <div className="container">
+          <div className="rule">01　|　News</div>
           <h2 className="folioHeading">Latest stories</h2>
           <div className="tags">
             {["0", ...categories].map((c) => (

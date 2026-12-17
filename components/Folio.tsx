@@ -63,7 +63,12 @@ export function Films({ label }: { label: string }) {
   const [index, pick] = useState(0);
   const player = useRef<HTMLVideoElement>(null);
   return (
-    <Band label={label} title="Watch on campus">
+    <Band
+      label={label}
+      title={
+        label.startsWith("05") ? "Student Video Stories" : "Watch on campus"
+      }
+    >
       <div className="frames">
         {clips.map(([name, , n], i) => (
           <button
@@ -103,6 +108,7 @@ export function Compare({ uni = false }: { uni?: boolean }) {
   const items = ids.map((i) => data[i]);
   return (
     <Band
+      id="comparison"
       label="Compare"
       title={uni ? "Compare universities." : "Schools side by side."}
     >
@@ -248,7 +254,7 @@ export function Majors({ choose }: { choose: (s: string) => void }) {
     new Set(universities.flatMap((u) => u.majors)),
   ).sort();
   return (
-    <Band label="Academic pathways" title="Explore majors.">
+    <Band label="03　|　Academic pathways" title="Explore Majors">
       <div className="folioPair">
         <div className="orbit">
           <Scene n={1} />

@@ -63,14 +63,14 @@ export default function MagazinePage() {
 
       <section id="browse" className="section" style={{ paddingTop: 44 }}>
         <div className="container">
-          <div className="rule">Issue preview</div>
-          <h2 className="folioHeading">Inside the magazine</h2>
+          <div className="rule">02　|　Magazine</div>
+          <h2 className="folioHeading">The digital bookshelf.</h2>
           <div className="spread" key={index}>
             <div
               style={{
                 backgroundImage:
-                  "linear-gradient(#00141514,#001415bb),url(/j" +
-                  [3, 4, 2, 0, 1][index] +
+                  "linear-gradient(#00141514,#001415bb),url(/paper/" +
+                  [6, 7, 5, 2, 4][index] +
                   ".webp)",
               }}
             >
@@ -79,6 +79,7 @@ export default function MagazinePage() {
               NEWS
             </div>
             <article>
+              <img alt="" src={"/paper/" + [5, 2, 3, 7, 6][index] + ".webp"} />
               <small>
                 {featured.month} {featured.year}
               </small>
@@ -90,6 +91,16 @@ export default function MagazinePage() {
             </article>
           </div>
           <div className="step">
+            <button
+              aria-label="Browse archive"
+              onClick={() =>
+                document
+                  .querySelector(".mag-grid")
+                  ?.scrollIntoView({ block: "center" })
+              }
+            >
+              ☷
+            </button>
             <button
               aria-label="Previous issue"
               onClick={() => pick((index + issues.length - 1) % issues.length)}
@@ -103,9 +114,15 @@ export default function MagazinePage() {
             >
               →
             </button>
+            <button
+              aria-label="Enlarge issue"
+              onClick={() => setOpen(featured)}
+            >
+              ⤢
+            </button>
           </div>
-
-          <h2 className="folioHeading">Explore past issues</h2>
+          <div className="rule">03　|　Back issues</div>
+          <h2 className="folioHeading">Magazine Archive.</h2>
           <div className="mag-grid">
             {issues.map((iss, i) => (
               <motion.button
@@ -115,7 +132,7 @@ export default function MagazinePage() {
                   pick(i);
                   setOpen(iss);
                 }}
-                initial={{ opacity: 0, y: 40 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{
@@ -136,12 +153,13 @@ export default function MagazinePage() {
           </div>
         </div>
       </section>
-      <Band label="From the newsroom" title="Featured stories.">
+      <Band label="04　|　From the newsroom" title="Featured Articles.">
         <div className="routes">
           {[
             ["Education", "Student invention wins recognition", 1],
-            ["Community", "A festival for families", 2],
+            ["Culture", "Young chefs win a regional award", 9],
             ["Sports", "Basketball returns to Tripoli", 8],
+            ["Technology", "Students honoured for digital innovation", 7],
           ].map(([cat, t, n]) => (
             <a key={cat} href={"/news?category=" + cat + "#browse"}>
               <div
@@ -278,7 +296,7 @@ function Cover({
     <div
       className={`mag-cover${big ? " big" : ""}`}
       style={{
-        background: `linear-gradient(175deg, #001b24aa, transparent 52%, #001721ed), url(/j${[3, 4, 2, 0, 1][index % 5]}.webp) 70% center/cover, ${base}`,
+        background: `linear-gradient(175deg, #001b24aa, transparent 52%, #001721ed), url(/paper/${[3, 7, 5, 6, 2][index % 5]}.webp) 70% center/cover, ${base}`,
       }}
     >
       <div className="mag-cover-top">
