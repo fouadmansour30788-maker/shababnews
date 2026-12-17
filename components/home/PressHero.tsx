@@ -5,15 +5,8 @@ import './press.css';
 
 function Paper(){
   return <div className="pressPaper">
-    <div className="pressMast">Shabab News</div>
-    <div className="pressRule">NORTH LEBANON <span>YOUTH EDITION</span> EST. 2001</div>
-    <strong>A generation finds its voice</strong>
-    <div className="pressPicture"/>
-    <div className="pressColumns">
-      <div><b>Inside the classroom</b>Every student has a story. In schools across North Lebanon, young writers are discovering how to tell theirs. For some, it starts with a question and a blank page.</div>
-      <div><b>Campus life</b>From the first day of university to the last exam, friendships and shared projects shape the years students remember. Meet the people behind the stories.</div>
-      <div><b>Beyond graduation</b>What comes after the cap and gown? We follow one student from her first school assignment to a desk in the newsroom and her first published story.</div>
-    </div>
+    <div className="pressColumn campus">From school newspapers to university radio, students across North Lebanon are finding ways to share their work. In this edition, we follow a young writer from her first interview in class to her first day in a newsroom.</div>
+    <div className="pressColumn work">What comes after the cap and gown? Explore different careers, put together a portfolio and discover opportunities in your field. Turn the page for a student’s journey from the classroom to her first byline.</div>
   </div>;
 }
 
@@ -37,6 +30,8 @@ export default function PressHero(){
       const flip=ease((p-.36)/.255),zoom=ease((p-.79)/.21);
       const turn=Math.sin(Math.PI*flip);
       const style=stage.style;
+      style.setProperty('--crease',String(Math.sin(Math.PI*left)));
+      style.setProperty('--hinge',String(Math.sin(Math.PI*right)));
       style.setProperty('--l',left+'');
       style.setProperty('--r',right+'');
       style.setProperty('--flip',flip+'');
@@ -105,8 +100,8 @@ export default function PressHero(){
             <div className="pressRim"/>
             <div className="pressPhone">
               <div className="pressDisplay">
-                <div className="pressIsland"/>
-                <b>Shabab News</b>
+                <div className="pressStatus">9:41 <i/> <span>▴  ▰</span></div>
+                <b>Shabab News <span>☰</span></b>
                 <div className="pressFeed"/>
                 <small>STUDENT JOURNEY　 /　 01</small>
                 <strong>Where it begins.</strong>

@@ -2,7 +2,7 @@
 .pressStage{--l:0;--r:0;--flip:0;--yaw:-15deg;--roll:7deg;--size:1;--focus:0;--mx:0;--my:0;--screen:0;--zoom:0;position:sticky;top:0;height:100svh;pointer-events:auto;overflow:hidden;color:#102524;background:linear-gradient(125deg,#fffbef,#e7dac2)}
 .pressStage:before,.pressLight,.pressExit{position:absolute;inset:0;pointer-events:none}
 .pressStage:before{content:"";background:radial-gradient(circle at 65% 42%,white,#a5dbd8);opacity:var(--flip)}
-.pressLight{inset:-12%;background:linear-gradient(118deg,transparent 23%,#fff9 24% 36%,transparent 37% 40%,#fff6 41% 55%,transparent 56%),linear-gradient(35deg,transparent 60%,#78593922 62% 66%,transparent 68%);filter:blur(14px);transform:translate(calc(var(--mx)*-32px),calc(var(--my)*-25px))}
+.pressLight{inset:-3%;background:url(/sunroom.webp) center/100% 100%;transform:translate(calc(var(--mx)*-2%),calc(var(--my)*-1.5%));opacity:calc(1 - var(--flip)*.84);transition:transform .35s ease-out}
 .pressText{position:absolute;left:7%;top:29%;width:46%;z-index:2}
 .pressNow{opacity:0}
 .pressText small,.pressStage .pressSkip{font:700 11px Montserrat,sans-serif;letter-spacing:.14em}
@@ -23,16 +23,18 @@
 .pressLeft{left:0;transform-origin:right;transform:rotateY(calc(-179deg * var(--l)))}
 .pressRight{right:0;transform-origin:left;transform:rotateY(calc(179deg * var(--r)))}
 .pressMiddle{left:21.5%;width:57%}
-.pressPanel:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,#100d0526,transparent 5%,transparent 96%,#22140020),linear-gradient(0deg,transparent 48%,#77654324 50%,#fff9 50.3%,transparent 53%)}
-.pressPaper{width:100cqw;height:125cqw;padding:3cqw 4cqw;background:#f4f1e5;color:#212222;font:3cqw/1.15 Georgia,serif}
+.pressPanel{box-shadow:0 .2cqw #f4ebda,0 .32cqw #b8a789,0 .6cqw #eee5d3,0 .73cqw #ab9b80,0 1.1cqw #ebdfca,0 1.25cqw #9d927e,0 1.48cqw #e9dcca,0 2.4cqw 2.2cqw #36291627}
+.pressPanel:after{position:absolute;inset:0;content:"";background:linear-gradient(116deg,#fff5,transparent 38%,#75441912 76%,#30120020);mix-blend-mode:multiply}
+.pressLeft:after{background:linear-gradient(90deg,transparent,#28130611 88%,#31170038);opacity:calc(.35 + var(--crease,0)*.65)}
+.pressRight:after{background:linear-gradient(90deg,#3019004d,transparent 14%,#77451424);opacity:calc(.32 + var(--hinge,0)*.68)}
+.pressPaper{position:relative;width:100cqw;height:125cqw;background:#efe4d4 url(/newsprint.webp) center/100% 100%;color:#29251f}
 .pressMiddle .pressPaper{margin-left:-21.5cqw}
 .pressRight .pressPaper{margin-left:-78.4cqw}
-.pressMast{font:bold 15.3cqw/1.08 Georgia,serif;text-align:center;letter-spacing:-.075em;white-space:nowrap}
-.pressRule{display:flex;justify-content:space-between;border-block:.5cqw solid;padding:1cqw 0;font:bold 2.2cqw Arial;letter-spacing:.09em}
-.pressPaper strong{display:block;text-align:center;font:bold 7.3cqw/1.45 Georgia;letter-spacing:-.045em;white-space:nowrap}
-.pressPicture{height:49cqw;background:url(/j2.webp) 73% center/cover;filter:grayscale(1) contrast(1.12);mix-blend-mode:multiply}
-.pressColumns{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw;text-align:justify;font:2.36cqw/1.18 Georgia;margin-top:2cqw;border-top:.4cqw solid;padding-top:1.4cqw}
-.pressColumns b{display:block;font-size:2.7cqw;white-space:nowrap;text-align:left;margin-bottom:1cqw}
+.pressColumn{position:absolute;top:91cqw;padding:.6cqw;background:#f3e9da;font:2.05cqw/1.14 Georgia,serif;text-align:justify;overflow:hidden}
+.pressColumn.campus{left:1.5cqw;width:27cqw;height:31cqw}
+.pressColumn.work{right:1.6cqw;width:34cqw;height:24.5cqw}
+.pressShadow{bottom:-14%;left:1%;width:110%;height:10%;background:radial-gradient(ellipse,#301d0da1,transparent 69%);filter:blur(1.8cqw);transform:rotate(-3deg) scaleX(calc(1.1 - var(--r)*.28))}
+.pressShadow:after{content:"";position:absolute;inset:-35% -20%;background:radial-gradient(ellipse,#44301958,transparent 66%)}
 .pressPhone{position:absolute;inset:0 21.5%;border-radius:8.5cqw;background:linear-gradient(125deg,#111,#aaa 12%,#151515 35%,#909695 70%,#111);padding:1.8cqw;transform:rotateY(180deg) translateZ(2.6cqw);backface-visibility:hidden;box-shadow:0 0 0 .25cqw #222,1cqw 1cqw 2cqw #10232055}
 .pressPhone:before{content:"";position:absolute;left:-.55cqw;top:27%;width:.7cqw;height:9%;background:#555;border-radius:1cqw;box-shadow:0 14cqw #555}
 .pressDisplay{height:100%;border-radius:7cqw;border:.65cqw solid black;overflow:hidden;background:white;color:#102524;font:700 3cqw Arial}
@@ -65,3 +67,15 @@
 .pressRim{position:absolute;top:3%;left:78.5%;width:5.2cqw;height:94%;transform-origin:left;transform:translateZ(2.6cqw) rotateY(90deg);background:linear-gradient(#444,#dadeda 9%,#5a686a 39%,#eee 83%,#333);border-radius:1cqw;opacity:var(--r)}
 .pressLeft,.pressRight{opacity:clamp(0,calc(1 - var(--flip)*6),1)}
 .pressText[inert]{pointer-events:none}
+
+.pressStage .pressPhone{background:linear-gradient(117deg,#272829,#eeede8 9%,#8b8983 14%,#37383b 31%,#f5f5f1 48%,#6a6761 55%,#1e2022 85%,#c1bcae);padding:.85cqw;box-shadow:inset 0 0 .3cqw #fff,0 0 0 .18cqw #27251f,.4cqw .6cqw .4cqw #1f2227}
+.pressDisplay{position:relative;border:1.25cqw solid #08090b;border-radius:7.9cqw;background:#fafbf9}
+.pressDisplay:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff52,transparent 27%,#fff0 36%,#fff3 37%,transparent 59%);background-size:165% 100%;background-position:calc(50% + var(--mx)*70%) 0;transition:background-position .22s}
+.pressStatus{display:flex;align-items:center;justify-content:space-between;padding:1.5cqw 4cqw 3cqw;font:bold 2.2cqw Arial}
+.pressStatus i{width:15cqw;height:4.2cqw;background:radial-gradient(circle at 87% 50%,#54728d,#17202e 6%,#020304 10%);border-radius:3cqw}
+.pressDisplay b{color:#074c50;display:flex;justify-content:space-between;align-items:center}
+.pressDisplay b span{font-size:3.7cqw}
+.pressFeed{margin:0 2cqw;border-radius:2cqw}
+.pressHome{position:absolute;bottom:1cqw;left:34%;margin:0}
+.pressRim{background:linear-gradient(#444,#dadeda 8%,#6e7374 9%,#babbb9 10%,#525559 30%,#bfc0be 77%,#777 88%,#ccc 89%,#555)}
+@media(max-aspect-ratio:1/1){.pressLight{background-size:cover}.pressShadow{bottom:-10%}}
