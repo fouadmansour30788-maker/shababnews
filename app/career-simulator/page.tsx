@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Stethoscope, Cog, Laptop, TrendingUp, Pill, Ruler, Scale, Music, type LucideIcon } from 'lucide-react';
-import PageHeader from '@/components/PageHeader';
+import StudentDesk from '@/components/StudentDesk';
 
 interface Career {
   name: string;
@@ -30,12 +30,7 @@ export default function CareerSimulator() {
   const [selected, setSelected] = useState<Career | null>(null);
 
   return (
-    <>
-      <PageHeader
-        kicker="Tool"
-        title="Career simulator"
-        subtitle="Pick a path and see how long it takes, what you could earn in Lebanon, and where to study it."
-      />
+    <StudentDesk id={2}>
 
       <section className="mx-auto max-w-5xl px-5 py-12 md:px-8">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -130,6 +125,7 @@ export default function CareerSimulator() {
           <p className="mt-10 text-center text-muted">Choose a career above to simulate your path.</p>
         )}
       </section>
-    </>
+    </StudentDesk>
   );
 }
+

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import PageHeader from '@/components/PageHeader';
+import StudentDesk from '@/components/StudentDesk';
 
 interface Entry {
   id: number;
@@ -63,8 +63,7 @@ export default function CvBuilder() {
   );
 
   return (
-    <>
-      <PageHeader kicker="Tool" title="CV builder" subtitle="Fill in your details and watch your CV build live. Print or save as PDF when you’re done." />
+    <StudentDesk id={3}>
 
       <section className="mx-auto grid max-w-6xl gap-8 px-5 py-12 lg:grid-cols-2 md:px-8">
         {/* Form */}
@@ -145,6 +144,7 @@ export default function CvBuilder() {
           </div>
         </div>
       </section>
-    </>
+    </StudentDesk>
   );
 }
+

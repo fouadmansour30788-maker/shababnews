@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import PageHeader from '@/components/PageHeader';
+import StudentDesk from '@/components/StudentDesk';
 import Reveal from '@/components/motion/Reveal';
 import { useJobs } from '@/lib/useData';
 
@@ -26,12 +26,7 @@ export default function JobsPage() {
   );
 
   return (
-    <>
-      <PageHeader
-        kicker="Careers"
-        title="Jobs & internships"
-        subtitle="Opportunities for students and fresh graduates across Lebanon’s top employers."
-      />
+    <StudentDesk id={6}>
 
       <div className="sticky top-16 z-30 border-y border-line bg-bg/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1400px] flex-col gap-4 px-5 py-4 md:flex-row md:items-center md:justify-between md:px-8">
@@ -104,6 +99,7 @@ export default function JobsPage() {
         </AnimatePresence>
         {filtered.length === 0 && <p className="py-20 text-center text-muted">No jobs match your search.</p>}
       </section>
-    </>
+    </StudentDesk>
   );
 }
+

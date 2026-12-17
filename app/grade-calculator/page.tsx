@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import PageHeader from '@/components/PageHeader';
+import StudentDesk from '@/components/StudentDesk';
 
 interface Course {
   id: number;
@@ -63,12 +63,7 @@ export default function GradeCalculator() {
   }, [courses]);
 
   return (
-    <>
-      <PageHeader
-        kicker="Tool"
-        title="Grade calculator"
-        subtitle="Enter your course scores and credits to project your weighted average, GPA (4.0) and Lebanese /20 average."
-      />
+    <StudentDesk id={1} score={result ? result.avg.toFixed(1)+"%" : undefined}>
 
       <section className="mx-auto grid max-w-5xl gap-8 px-5 py-12 md:grid-cols-[1.4fr_1fr] md:px-8">
         <div className="space-y-3">
@@ -82,30 +77,30 @@ export default function GradeCalculator() {
             <motion.div
               key={c.id}
               layout
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               className="grid grid-cols-2 gap-3 rounded-xl border border-line bg-surface p-3 sm:grid-cols-[1fr_90px_80px_40px] sm:bg-transparent sm:p-0"
             >
               <input
-                value={c.name}
+                aria-label="Course name" value={c.name}
                 onChange={(e) => update(c.id, 'name', e.target.value)}
                 className="col-span-2 rounded-lg border border-line bg-surface px-3 py-2 text-sm text-text outline-none focus:border-teal-bright sm:col-span-1"
               />
-              <input
-                type="number"
+              <label className="min-w-0"><span className="text-xs sm:hidden">Score /100</span><input
+                type="number" aria-label="Score /100"
                 value={c.score}
                 onChange={(e) => update(c.id, 'score', e.target.value)}
                 placeholder="—"
-                className="rounded-lg border border-line bg-surface px-3 py-2 text-sm text-text outline-none focus:border-teal-bright"
-              />
-              <input
-                type="number"
+                className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-text outline-none focus:border-teal-bright"
+              /></label>
+              <label className="min-w-0"><span className="text-xs sm:hidden">Credits</span><input
+                type="number" aria-label="Credits"
                 value={c.credits}
                 onChange={(e) => update(c.id, 'credits', e.target.value)}
-                className="rounded-lg border border-line bg-surface px-3 py-2 text-sm text-text outline-none focus:border-teal-bright"
-              />
+                className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-text outline-none focus:border-teal-bright"
+              /></label>
               <button
-                onClick={() => remove(c.id)}
+                aria-label="Remove course" onClick={() => remove(c.id)}
                 className="rounded-lg border border-line text-muted transition hover:border-magenta hover:text-magenta"
               >
                 ✕
@@ -144,6 +139,7 @@ export default function GradeCalculator() {
           )}
         </div>
       </section>
-    </>
+    </StudentDesk>
   );
 }
+

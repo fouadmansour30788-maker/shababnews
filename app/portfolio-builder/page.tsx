@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import PageHeader from '@/components/PageHeader';
+import StudentDesk from '@/components/StudentDesk';
 
 interface Project {
   id: number;
@@ -26,8 +26,7 @@ export default function PortfolioBuilder() {
   const field = 'w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-text outline-none focus:border-teal-bright';
 
   return (
-    <>
-      <PageHeader kicker="Tool" title="Portfolio builder" subtitle="Showcase your projects in a clean, shareable portfolio. Customize and print it instantly." />
+    <StudentDesk id={4}>
 
       <section className="mx-auto grid max-w-6xl gap-8 px-5 py-12 lg:grid-cols-2 md:px-8">
         <div className="space-y-5">
@@ -93,6 +92,7 @@ export default function PortfolioBuilder() {
           </div>
         </div>
       </section>
-    </>
+    </StudentDesk>
   );
 }
+

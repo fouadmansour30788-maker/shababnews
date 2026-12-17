@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MapPin } from 'lucide-react';
-import PageHeader from '@/components/PageHeader';
+import StudentDesk from '@/components/StudentDesk';
 import { useEvents } from '@/lib/useData';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -48,8 +48,7 @@ export default function CalendarPage() {
     .sort((a, b) => +new Date(a.date) - +new Date(b.date));
 
   return (
-    <>
-      <PageHeader kicker="Plan" title="Calendar" subtitle="See every Shabab News event on one calendar and never miss a date." />
+    <StudentDesk id={8}>
 
       <section className="mx-auto grid max-w-5xl gap-8 px-5 pb-20 md:grid-cols-[1.5fr_1fr] md:px-8">
         <div className="rounded-3xl border border-line bg-surface p-6">
@@ -58,8 +57,8 @@ export default function CalendarPage() {
               {MONTHS[view.m]} {view.y}
             </h2>
             <div className="flex gap-2">
-              <button onClick={() => move(-1)} className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-text transition hover:border-teal-bright">‹</button>
-              <button onClick={() => move(1)} className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-text transition hover:border-teal-bright">›</button>
+              <button aria-label="Previous month" onClick={() => move(-1)} className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-text transition hover:border-teal-bright">‹</button>
+              <button aria-label="Next month" onClick={() => move(1)} className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-text transition hover:border-teal-bright">›</button>
             </div>
           </div>
 
@@ -121,6 +120,7 @@ export default function CalendarPage() {
           </AnimatePresence>
         </div>
       </section>
-    </>
+    </StudentDesk>
   );
 }
+

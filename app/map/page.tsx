@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import PageHeader from '@/components/PageHeader';
+import StudentDesk from '@/components/StudentDesk';
 import { campuses, regions, type Campus } from '@/lib/campuses';
 
 export default function MapPage() {
@@ -27,12 +27,7 @@ export default function MapPage() {
   const mapSrc = `https://www.google.com/maps?q=${focus.lat},${focus.lng}&z=11&output=embed`;
 
   return (
-    <>
-      <PageHeader
-        kicker="Explore"
-        title="Campus map"
-        subtitle="Every university campus across Lebanon, with exact locations and directions."
-      />
+    <StudentDesk id={7}>
 
       <div className="sticky top-16 z-30 border-y border-line bg-bg/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1400px] flex-col gap-4 px-5 py-4 md:flex-row md:items-center md:justify-between md:px-8">
@@ -109,6 +104,7 @@ export default function MapPage() {
           />
         </div>
       </section>
-    </>
+    </StudentDesk>
   );
 }
+

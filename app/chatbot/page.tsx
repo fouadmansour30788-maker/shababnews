@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import StudentDesk from '@/components/StudentDesk';
 import { Send } from 'lucide-react';
 
 interface Msg {
@@ -28,7 +29,7 @@ export default function ChatbotPage() {
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if(messages.length>1) endRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading]);
 
   async function send(text: string) {
@@ -62,7 +63,7 @@ export default function ChatbotPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col pt-16">
+    <StudentDesk id={0}><div className="relative flex flex-col">
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-1/2 top-20 h-[40vh] w-[60vh] -translate-x-1/2 rounded-full bg-violet/15 blur-[130px]" />
       </div>
@@ -160,6 +161,7 @@ export default function ChatbotPage() {
           </button>
         </form>
       </div>
-    </div>
+    </div></StudentDesk>
   );
 }
+

@@ -1,7 +1,8 @@
 'use client';
 
+import { useState } from 'react';
 import { Code2, Cpu, GraduationCap, BookOpen, PenLine, Languages, Wallet, Palette, TrendingUp, type LucideIcon } from 'lucide-react';
-import PageHeader from '@/components/PageHeader';
+import StudentDesk from '@/components/StudentDesk';
 import Reveal from '@/components/motion/Reveal';
 import Tilt from '@/components/motion/Tilt';
 
@@ -17,28 +18,24 @@ const resources: { cat: string; Icon: LucideIcon; title: string; desc: string; u
   { cat: 'Career', Icon: TrendingUp, title: 'LinkedIn Learning', desc: 'Professional skills, often free via universities.', url: 'https://www.linkedin.com/learning' },
 ];
 
-const cats = ['Coding', 'Courses', 'Exams', 'Language', 'Career', 'Design', 'Scholarships'];
+const cats = ['All', 'Coding', 'Courses', 'Exams', 'Language', 'Career', 'Design', 'Scholarships'];
 
 export default function LearningPage() {
+  const [category,setCategory] = useState('All');
   return (
-    <>
-      <PageHeader
-        kicker="Grow"
-        title="Learning"
-        subtitle="Hand-picked free resources to learn, prepare for exams, and build skills that employers want."
-      />
+    <StudentDesk id={5}>
 
       <section className="mx-auto max-w-[1400px] px-5 py-12 md:px-8">
         <div className="mb-10 flex flex-wrap gap-2">
           {cats.map((c) => (
-            <span key={c} className="rounded-full border border-line px-4 py-1.5 text-sm text-muted">
+            <button key={c} aria-pressed={c===category} onClick={()=>setCategory(c)} className="rounded-full border border-line px-4 py-1.5 text-sm text-muted">
               {c}
-            </span>
+            </button>
           ))}
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {resources.map((r, i) => (
+          {resources.filter(r=>category==="All"||r.cat===category).map((r, i) => (
             <Reveal key={r.title} delay={(i % 3) * 0.06} className="perspective h-full">
               <Tilt max={9} className="h-full">
                 <a
@@ -65,6 +62,7 @@ export default function LearningPage() {
           ))}
         </div>
       </section>
-    </>
+    </StudentDesk>
   );
 }
+
